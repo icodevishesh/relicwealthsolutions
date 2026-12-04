@@ -6,7 +6,7 @@ import { card, cardHover, focus, serif } from "@/lib/ui";
 
 type Testimonial = { quote: string; name: string; role: string };
 
-const AUTOPLAY_MS = 5000;
+const AUTOPLAY_MS = 3000;
 
 export default function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
   const [perView, setPerView] = useState(1);
