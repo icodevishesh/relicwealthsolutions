@@ -72,20 +72,20 @@ export default function TermsConditionsPage() {
 
       <section className="py-12 md:py-20">
         <div className={`${container} max-w-3xl`}>
-          <p className="text-sm text-[#52615A]">Last updated: {new Date().getFullYear()}</p>
+          <p className="text-sm text-[#9a9aa6]">Last updated: {new Date().getFullYear()}</p>
           <div className="mt-8 space-y-10">
             {sections.map((s) => (
               <FadeIn key={s.t}>
                 <h2 className={h3}>{s.t}</h2>
                 {s.p.map((para, i) => (
-                  <p key={i} className="mt-3 text-base text-[#52615A]">{para}</p>
+                  <p key={i} className="mt-3 text-base text-[#9a9aa6]">{para}</p>
                 ))}
               </FadeIn>
             ))}
           </div>
 
           <FadeIn className="mt-12">
-            <p className="text-base text-[#52615A]">
+            <p className="text-base text-[#9a9aa6]">
               Have a question about these terms? Get in touch.
             </p>
             <div className="mt-4">

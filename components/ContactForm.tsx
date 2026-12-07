@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { services } from "@/lib/site";
-import { btnPrimary, card, focus, h3, input, label } from "@/lib/ui";
+import { services, site } from "@/lib/site";
+import { btnPrimary, card, display, focus, h3, input, label, textMuted } from "@/lib/ui";
 
 type Method = "email" | "phone";
 type Errors = Partial<Record<"name" | "email" | "phone" | "consent", string>>;
@@ -11,6 +11,8 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?[0-9][0-9\s-]{7,17}$/;
+
+const errText = "mt-2 text-sm text-[#ff8a8a]";
 
 export default function ContactForm() {
   const [method, setMethod] = useState<Method>("email");
@@ -67,7 +69,7 @@ export default function ContactForm() {
     return (
       <div className={card} role="status">
         <h2 className={h3}>Thank you</h2>
-        <p className="mt-3 text-[#52615A]">
+        <p className={`mt-3 ${textMuted}`}>
           Your enquiry has been received. Our team will use your selected contact method to respond.
         </p>
       </div>
@@ -79,9 +81,11 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className={`${card} space-y-6`} aria-label="Enquiry form">
+      <h2 className={`${display} text-2xl font-semibold text-white`}>Your Detail</h2>
+
       <div ref={summaryRef} tabIndex={-1} className="outline-none" aria-live="assertive">
         {(errorList.length > 0 || status === "error") && (
-          <div role="alert" className="rounded-lg border border-[#A52A2A] bg-white p-4 text-base text-[#A52A2A]">
+          <div role="alert" className="rounded-lg border border-[#5a2a2a] bg-[#2a1618] p-4 text-base text-[#ff9a9a]">
             {status === "error" ? (
               <p>We couldn&apos;t send your enquiry. Please try again or use the contact details on this page.</p>
             ) : (
@@ -101,17 +105,17 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="name" className={label}>Full name <span aria-hidden="true">*</span></label>
+        <label htmlFor="name" className={label}>Full name <span aria-hidden="true" className="text-[#8075ff]">*</span></label>
         <input id="name" name="name" type="text" autoComplete="name" maxLength={100} required aria-required="true" aria-invalid={!!errors.name} aria-describedby={err("name")} className={input} />
-        {errors.name && <p id="name-error" className="mt-2 text-sm text-[#A52A2A]">{errors.name}</p>}
+        {errors.name && <p id="name-error" className={errText}>{errors.name}</p>}
       </div>
 
       <fieldset>
-        <legend className={label}>Preferred contact method <span aria-hidden="true">*</span></legend>
+        <legend className={label}>Preferred contact method <span aria-hidden="true" className="text-[#8075ff]">*</span></legend>
         <div className="flex flex-wrap gap-3">
           {(["email", "phone"] as const).map((m) => (
-            <label key={m} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 text-base has-[:checked]:border-[#173F35] has-[:checked]:bg-[#E8EEE7] border-[#748078] bg-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#245FD6]`}>
-              <input type="radio" name="method" value={m} checked={method === m} onChange={() => { setMethod(m); setErrors({}); }} className="size-4 accent-[#173F35]" />
+            <label key={m} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 text-base text-white has-[:checked]:border-[#8075ff] has-[:checked]:bg-[#8075ff]/15 border-white/15 bg-[#121214] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#8075ff]`}>
+              <input type="radio" name="method" value={m} checked={method === m} onChange={() => { setMethod(m); setErrors({}); }} className="size-4 accent-[#8075ff]" />
               {m === "email" ? "Email" : "Phone"}
             </label>
           ))}
@@ -120,20 +124,20 @@ export default function ContactForm() {
 
       {method === "email" ? (
         <div>
-          <label htmlFor="email" className={label}>Email <span aria-hidden="true">*</span></label>
+          <label htmlFor="email" className={label}>Email <span aria-hidden="true" className="text-[#8075ff]">*</span></label>
           <input id="email" name="email" type="email" autoComplete="email" required aria-required="true" aria-invalid={!!errors.email} aria-describedby={err("email")} className={input} />
-          {errors.email && <p id="email-error" className="mt-2 text-sm text-[#A52A2A]">{errors.email}</p>}
+          {errors.email && <p id="email-error" className={errText}>{errors.email}</p>}
         </div>
       ) : (
         <div>
-          <label htmlFor="phone" className={label}>Phone (with country code) <span aria-hidden="true">*</span></label>
+          <label htmlFor="phone" className={label}>Phone (with country code) <span aria-hidden="true" className="text-[#8075ff]">*</span></label>
           <input id="phone" name="phone" type="tel" autoComplete="tel" defaultValue="+91 " required aria-required="true" aria-invalid={!!errors.phone} aria-describedby={err("phone")} className={input} />
-          {errors.phone && <p id="phone-error" className="mt-2 text-sm text-[#A52A2A]">{errors.phone}</p>}
+          {errors.phone && <p id="phone-error" className={errText}>{errors.phone}</p>}
         </div>
       )}
 
       <div>
-        <label htmlFor="topic" className={label}>Topic <span className="font-normal text-[#52615A]">(optional)</span></label>
+        <label htmlFor="topic" className={label}>Topic <span className={`font-normal ${textMuted}`}>(optional)</span></label>
         <select id="topic" name="topic" defaultValue="General enquiry" className={input}>
           <option>General enquiry</option>
           {services.map((s) => (
@@ -143,9 +147,9 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className={label}>Message <span className="font-normal text-[#52615A]">(optional)</span></label>
+        <label htmlFor="message" className={label}>Message <span className={`font-normal ${textMuted}`}>(optional)</span></label>
         <textarea id="message" name="message" rows={5} maxLength={1000} onChange={(e) => setMessage(e.target.value)} aria-describedby="message-help" className={`${input} py-3`} />
-        <p id="message-help" className="mt-2 text-sm text-[#52615A]">
+        <p id="message-help" className={`mt-2 text-sm ${textMuted}`}>
           {message.length}/1000. Please do not send PAN, Aadhaar, account details, passwords, OTPs or financial documents.
         </p>
       </div>
@@ -157,13 +161,13 @@ export default function ContactForm() {
 
       <div>
         <div className="flex items-start gap-3">
-          <input id="consent" name="consent" type="checkbox" required aria-required="true" aria-invalid={!!errors.consent} aria-describedby={err("consent")} className={`mt-1 size-5 shrink-0 accent-[#173F35] ${focus}`} />
-          <label htmlFor="consent" className="text-base text-[#172B25]">
-            I agree that {`Lumina Finance`} may use these details to respond to my enquiry, as described in the{" "}
-            <Link href="/#security" className={`underline underline-offset-4 ${focus}`}>privacy and security information</Link>.
+          <input id="consent" name="consent" type="checkbox" required aria-required="true" aria-invalid={!!errors.consent} aria-describedby={err("consent")} className={`mt-1 size-5 shrink-0 accent-[#8075ff] ${focus}`} />
+          <label htmlFor="consent" className="text-base text-[#c9c9d2]">
+            I agree that {site.name} may use these details to respond to my enquiry, as described in the{" "}
+            <Link href="/privacy-policy" className={`text-[#8075ff] underline underline-offset-4 ${focus}`}>privacy policy</Link>.
           </label>
         </div>
-        {errors.consent && <p id="consent-error" className="mt-2 text-sm text-[#A52A2A]">{errors.consent}</p>}
+        {errors.consent && <p id="consent-error" className={errText}>{errors.consent}</p>}
       </div>
 
       <button type="submit" disabled={status === "submitting"} aria-busy={status === "submitting"} className={`${btnPrimary} w-full sm:w-auto`}>

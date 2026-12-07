@@ -22,7 +22,7 @@ export default function EmiPage() {
         <div className={container}>
           <EmiCalculator />
           <FadeIn className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <p className="text-base text-[#52615A]">Want to talk through your numbers?</p>
+            <p className="text-base text-[#9a9aa6]">Want to talk through your numbers?</p>
             <Link href="/contact" className={btnPrimary}>Request a conversation</Link>
           </FadeIn>
         </div>

@@ -1,33 +1,80 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { container, focus } from "@/lib/ui";
+import { container, display, focus } from "@/lib/ui";
+
+const otherPages = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/emi-calculator", label: "EMI calculator" },
+  { href: "/contact", label: "Contact" },
+];
+
+const quickLinks = [
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-conditions", label: "Terms & Conditions" },
+  { href: "/testimonials", label: "Testimonials" },
+];
 
 export default function Footer() {
-  const linkClass = `rounded-sm text-[#C3D4CB] underline-offset-4 hover:text-white hover:underline ${focus}`;
+  const linkClass = `rounded-sm text-[#9a9aa6] underline-offset-4 transition-colors hover:text-white hover:underline ${focus}`;
+  const heading = `${display} text-base font-semibold text-[#8075ff]`;
   return (
-    <footer className="bg-[#173F35] text-[#C3D4CB]">
-      <div className={`${container} grid gap-10 py-12 md:grid-cols-3`}>
+    <footer className="border-t border-white/5 bg-[#121214] text-[#9a9aa6]">
+      <div className={`${container} grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr_1.1fr]`}>
         <div>
-          <Link href="/">
+          <Link href="/" className={`inline-flex rounded-md ${focus}`}>
             <Image
               src="/rws-white.png"
               alt="Relic Wealth Solutions Pvt. Ltd."
               width={168}
               height={56}
-              className="h-16 w-auto"
+              className="h-14 w-auto"
             />
           </Link>
-          <p className="mt-4 max-w-xs text-base text-[#C3D4CB]">
+          <p className="mt-5 max-w-xs text-base">
             Clear information and honest conversations about your financial priorities.
           </p>
+        </div>
+
+        <nav aria-label="Other pages">
+          <p className={heading}>Other Pages</p>
+          <ul className="mt-4 space-y-3">
+            {otherPages.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className={linkClass}>{n.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Quick links">
+          <p className={heading}>Quick Links</p>
+          <ul className="mt-4 space-y-3">
+            {quickLinks.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} className={linkClass}>{n.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <p className={heading}>Get In Touch</p>
+          <ul className="mt-4 space-y-3 text-base">
+            {site.email && <li><a className={linkClass} href={`mailto:${site.email}`}>{site.email}</a></li>}
+            {site.phone && <li><a className={linkClass} href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>}
+            {site.address && <li>{site.address}</li>}
+            <li><Link className={linkClass} href="/contact">Send an enquiry</Link></li>
+          </ul>
           <div className="mt-5 flex items-center gap-3">
             <a
               href="https://www.linkedin.com/in/harshul-a-gupta-260a90aa/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2E5346] text-[#C3D4CB] transition-colors hover:border-white hover:text-white ${focus}`}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[#9a9aa6] transition-colors hover:border-[#8075ff] hover:text-[#8075ff] ${focus}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -38,7 +85,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2E5346] text-[#C3D4CB] transition-colors hover:border-white hover:text-white ${focus}`}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[#9a9aa6] transition-colors hover:border-[#8075ff] hover:text-[#8075ff] ${focus}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -48,31 +95,11 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <nav aria-label="Footer">
-          <p className="text-base font-semibold text-white">Explore</p>
-          <ul className="mt-3 space-y-2">
-            {site.nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className={linkClass}>{n.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <p className="text-base font-semibold text-white">Contact</p>
-          <ul className="mt-3 space-y-2 text-[#C3D4CB]">
-            {site.email && <li><a className={linkClass} href={`mailto:${site.email}`}>{site.email}</a></li>}
-            {site.phone && <li><a className={linkClass} href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></li>}
-            {site.address && <li>{site.address}</li>}
-            <li><Link className={linkClass} href="/contact">Send an enquiry</Link></li>
-          </ul>
-        </div>
       </div>
-      <div className="border-t border-[#2E5346]">
-        <div className={`${container} flex flex-col gap-3 py-6 text-sm leading-[22px] text-[#9FB6AB] sm:flex-row sm:items-center sm:justify-between`}>
-          <p>
-            © {new Date().getFullYear()} RELIC WEALTH SOLUTIONS Pvt.Ltd.  All rights reserved.
-          </p>
+
+      <div className="border-t border-white/5">
+        <div className={`${container} flex flex-col gap-3 py-6 text-sm leading-[22px] text-[#73737e] sm:flex-row sm:items-center sm:justify-between`}>
+          <p>© {new Date().getFullYear()} RELIC WEALTH SOLUTIONS Pvt. Ltd. All rights reserved.</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:justify-end">
             <Link href="/privacy-policy" className={linkClass}>Privacy Policy</Link>
             <Link href="/terms-conditions" className={linkClass}>Terms &amp; Conditions</Link>

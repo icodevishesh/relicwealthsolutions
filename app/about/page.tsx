@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { Eye, Target, HeartHandshake } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import PageHeader from "@/components/PageHeader";
+import SectionHeading from "@/components/SectionHeading";
+import FeatureItem from "@/components/FeatureItem";
 import TeamCarousel from "@/components/TeamCarousel";
-import { btnPrimary, cardHover, container, h2, h3, serif } from "@/lib/ui";
+import Newsletter from "@/components/Newsletter";
+import Placeholder from "@/components/Placeholder";
+import { btnPrimary, container, display, eyebrow, h2, textMuted } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -16,14 +20,17 @@ const values = [
   {
     t: "Clarity first",
     d: "We explain services, costs and risks in plain language so you can decide with confidence.",
+    icon: Eye,
   },
   {
     t: "Personalised plans",
     d: "No one-size-fits-all solutions. We understand your situation and goals before suggesting a path.",
+    icon: Target,
   },
   {
     t: "A relationship, not a transaction",
     d: "We stay available for your questions long after the first conversation.",
+    icon: HeartHandshake,
   },
 ];
 
@@ -64,17 +71,17 @@ export default function AboutPage() {
       />
 
       {/* Mission */}
-      <section className="py-12 md:py-24">
+      <section className="relative overflow-hidden py-16 md:py-24">
         <div className={`${container} grid items-center gap-10 lg:grid-cols-12`}>
           <FadeIn className="order-2 lg:order-1 lg:col-span-6">
-            <p className="text-sm font-semibold uppercase tracking-widest text-[#173F35]">Our mission</p>
+            <p className={eyebrow}>Our mission</p>
             <h2 className={`${h2} mt-4`}>We&apos;re here to help you secure a brighter financial future.</h2>
-            <p className="mt-5 text-[#52615A]">
+            <p className={`mt-5 text-lg ${textMuted}`}>
               That&apos;s the experience we aim to provide — a feeling of confidence and clarity as you plan your
               financial future. We don&apos;t believe in one-size-fits-all solutions, because your dreams and goals
               are unique.
             </p>
-            <p className="mt-4 text-[#52615A]">
+            <p className={`mt-4 text-lg ${textMuted}`}>
               We take the time to understand your personal situation, goals and risk preferences, designing a
               customised strategy that&apos;s right for you.
             </p>
@@ -83,70 +90,63 @@ export default function AboutPage() {
             </div>
           </FadeIn>
 
-          <div aria-hidden="true" className="order-1 lg:order-2 lg:col-span-6">
-            <Image
-              src="/undraw_financial-data_lbci.svg"
-              alt=""
-              width={800}
-              height={595}
-              className="mx-auto h-auto w-full max-w-md lg:max-w-lg"
-            />
-          </div>
+          <FadeIn delay={120} className="order-1 lg:order-2 lg:col-span-6">
+            <div className="relative mx-auto max-w-md lg:max-w-none">
+              <div aria-hidden="true" className="absolute -right-6 -bottom-6 h-56 w-56 rounded-full bg-[#8075ff]/25 blur-[70px]" />
+              <Placeholder className="aspect-[4/5] w-full" label="About image" />
+            </div>
+          </FadeIn>
         </div>
       </section>
 
       {/* Values */}
-      <section className="bg-[#E8EEE7] py-12 md:py-24">
+      <section className="border-y border-white/5 bg-[#121214] py-16 md:py-24">
         <div className={container}>
-          <FadeIn>
-            <h2 className={`${h2} max-w-2xl`}>What guides our work.</h2>
-          </FadeIn>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          <SectionHeading align="center" title="What guides our work." className="mb-12" />
+          <div className="grid gap-10 md:grid-cols-3">
             {values.map((v, i) => (
-              <li key={v.t} className={`rounded-xl border border-transparent bg-white p-6 md:p-8 ${cardHover}`}>
-                <FadeIn delay={i * 100}>
-                  <h3 className={h3}>{v.t}</h3>
-                  <p className="mt-3 text-base text-[#52615A]">{v.d}</p>
-                </FadeIn>
-              </li>
+              <FadeIn key={v.t} delay={i * 100}>
+                <FeatureItem icon={v.icon} title={v.t} description={v.d} align="center" />
+              </FadeIn>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
       {/* Team */}
-      <section className="py-12 md:py-24">
+      <section className="py-16 md:py-24">
         <div className={container}>
-          <FadeIn className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-widest text-[#173F35]">Our team</p>
-            <h2 className={`${h2} mt-4`}>Unlocking the future of finance.</h2>
-            <p className="mt-4 text-[#52615A]">Customised financial planning: your goals, our priority.</p>
-          </FadeIn>
+          <SectionHeading
+            align="center"
+            eyebrow="Our team"
+            title="Unlocking the future of finance."
+            lead="Customised financial planning: your goals, our priority."
+          />
           <TeamCarousel members={team} />
         </div>
       </section>
 
-      {/* Closing */}
-      <section className="pb-12 md:pb-24">
+      {/* Closing CTA */}
+      <section className="pb-16 md:pb-24">
         <div className={container}>
-          <div className="rounded-[20px] bg-[#173F35] px-6 py-12 text-center md:px-16 md:py-20">
-            <FadeIn>
-              <h2 className={`${serif} text-[32px] leading-10 font-medium text-[#F7F6F2] md:text-[44px] md:leading-[52px]`}>
+          <div className="relative overflow-hidden rounded-[28px] border border-[#8075ff]/30 bg-gradient-to-b from-[#221f3a] to-[#17171c] px-6 py-14 text-center md:px-16 md:py-20">
+            <div aria-hidden="true" className="absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-[#8075ff]/25 blur-[70px]" />
+            <FadeIn className="relative">
+              <h2 className={`${display} text-[30px] font-bold leading-tight text-white md:text-[42px]`}>
                 Let&apos;s plan your next step together.
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-[#E8EEE7]">
+              <p className={`mx-auto mt-4 max-w-xl text-lg ${textMuted}`}>
                 Tell us what you would like to discuss. We&apos;ll use your details to respond to your enquiry.
               </p>
-              <Link
-                href="/contact"
-                className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-6 text-base font-semibold text-[#173F35] transition-colors hover:bg-[#E8EEE7]"
-              >
-                Request a conversation
-              </Link>
+              <div className="mt-8 flex justify-center">
+                <Link href="/contact" className={btnPrimary}>Request a conversation</Link>
+              </div>
             </FadeIn>
           </div>
         </div>
       </section>
+
+      <Newsletter />
     </>
   );
 }
