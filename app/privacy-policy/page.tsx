@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
 import PageHeader from "@/components/PageHeader";
-import { btnPrimary, container, h3 } from "@/lib/ui";
+import { btnPrimary, container, h3, sectionPad, textMuted } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
@@ -59,22 +59,22 @@ export default function PrivacyPolicyPage() {
         lead="This policy explains what information we collect, how we use it, and the choices you have."
       />
 
-      <section className="py-12 md:py-20">
+      <section className={sectionPad}>
         <div className={`${container} max-w-3xl`}>
-          <p className="text-sm text-[#9a9aa6]">Last updated: {new Date().getFullYear()}</p>
+          <p className={`text-sm ${textMuted}`}>Last updated: {new Date().getFullYear()}</p>
           <div className="mt-8 space-y-10">
             {sections.map((s) => (
               <FadeIn key={s.t}>
                 <h2 className={h3}>{s.t}</h2>
                 {s.p.map((para, i) => (
-                  <p key={i} className="mt-3 text-base text-[#9a9aa6]">{para}</p>
+                  <p key={i} className={`mt-3 text-base ${textMuted}`}>{para}</p>
                 ))}
               </FadeIn>
             ))}
           </div>
 
           <FadeIn className="mt-12">
-            <p className="text-base text-[#9a9aa6]">
+            <p className={`text-base ${textMuted}`}>
               Questions about this policy? We&apos;re happy to help.
             </p>
             <div className="mt-4">

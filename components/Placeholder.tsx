@@ -7,7 +7,7 @@ import { ImageIcon } from "lucide-react";
  */
 export default function Placeholder({
   className = "",
-  rounded = "rounded-3xl",
+  rounded = "rounded-[calc(var(--radius-default)*4)]",
   label,
 }: {
   className?: string;
@@ -17,9 +17,9 @@ export default function Placeholder({
   return (
     <div
       aria-hidden="true"
-      className={`relative flex items-center justify-center overflow-hidden border border-white/10 bg-[#1b1b20] ${rounded} ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden border border-white/10 bg-[var(--color-surface)] ${rounded} ${className}`}
     >
-      <div className="flex flex-col items-center gap-2 text-[#5a5a66]">
+      <div className="flex flex-col items-center gap-2 text-[var(--color-secondary)]">
         <ImageIcon className="h-9 w-9" strokeWidth={1.5} />
         {label && <span className="px-4 text-center text-xs uppercase tracking-widest">{label}</span>}
       </div>

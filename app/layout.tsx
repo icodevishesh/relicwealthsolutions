@@ -1,14 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4, Roboto, Poppins } from "next/font/google";
+import { Montserrat, Work_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
-const roboto = Roboto({ subsets: ["latin"], variable: "--font-roboto", display: "swap" });
-const display = Poppins({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
+const heading = Montserrat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+const body = Work_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-work-sans",
+  display: "swap",
+});
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: { default: `${site.name} | Financial goals, clearer next steps`, template: `%s | ${site.name}` },
   description: site.description,
@@ -16,11 +30,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${roboto.variable} ${display.variable}`}>
-      <body className="bg-[#151517] font-[family-name:var(--font-sans)] text-lg leading-7 text-[#e7e7ea] antialiased">
+    <html lang="en" className={`${heading.variable} ${body.variable} ${serif.variable}`}>
+      <body
+        suppressHydrationWarning
+        className="bg-[var(--color-bg)] font-[family-name:var(--font-body)] text-[length:var(--font-size-body)] leading-relaxed text-[var(--color-text)] antialiased"
+      >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-[#151517] focus:outline-2 focus:outline-[#8075ff]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-default)] focus:bg-white focus:px-4 focus:py-3 focus:text-[var(--color-bg)] focus:outline-2 focus:outline-[var(--color-primary)]"
         >
           Skip to content
         </a>

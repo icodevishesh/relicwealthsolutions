@@ -15,9 +15,9 @@ export type TeamMember = {
 function TeamCard({ member, sizes }: { member: TeamMember; sizes: string }) {
   return (
     <div
-      className={`flex h-full flex-col items-center rounded-2xl border border-white/[0.07] bg-gradient-to-b from-[#221f3a] to-[#17171c] p-6 text-center ${cardHover}`}
+      className={`flex h-full flex-col items-center rounded-[calc(var(--radius-default)*3)] border border-white/[0.08] bg-gradient-to-b from-[var(--color-surface-elevated)] to-[var(--color-surface)] p-6 text-center ${cardHover}`}
     >
-      <div className="relative h-28 w-28 overflow-hidden rounded-full ring-2 ring-[#8075ff]/40">
+      <div className="relative h-28 w-28 overflow-hidden rounded-full ring-2 ring-[var(--color-primary)]/50">
         <Image
           src={member.image}
           alt={member.name}
@@ -26,8 +26,8 @@ function TeamCard({ member, sizes }: { member: TeamMember; sizes: string }) {
           className="object-cover object-top"
         />
       </div>
-      <h3 className={`${display} mt-5 text-lg font-semibold text-[#8075ff]`}>{member.name}</h3>
-      <p className="mt-1 text-sm uppercase tracking-wide text-[#c9c9d2]">{member.role}</p>
+      <h3 className={`${display} mt-5 text-lg font-semibold text-white`}>{member.name}</h3>
+      <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-accent)]">{member.role}</p>
       <p className={`mt-3 text-sm leading-relaxed ${textMuted}`}>{member.bio}</p>
     </div>
   );
@@ -74,8 +74,8 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
                 aria-selected={i === index}
                 aria-label={`Show ${m.name}`}
                 onClick={() => go(i)}
-                className={`h-2.5 rounded-full transition-all duration-200 ${focus} ${
-                  i === index ? "w-6 bg-[#8075ff]" : "w-2.5 bg-white/20 hover:bg-white/40"
+                className={`h-2.5 rounded-full transition-all duration-[300ms] ease-in-out ${focus} ${
+                  i === index ? "w-6 bg-[var(--color-accent)]" : "w-2.5 bg-white/20 hover:bg-white/40"
                 }`}
               />
             ))}
@@ -86,7 +86,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
               type="button"
               onClick={prev}
               aria-label="Previous team member"
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#8075ff] text-[#8075ff] transition-colors hover:bg-[#8075ff] hover:text-white ${focus}`}
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-default)] border border-[var(--color-primary)] text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:bg-[var(--color-primary)] hover:text-white ${focus}`}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -96,7 +96,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
               type="button"
               onClick={next}
               aria-label="Next team member"
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#8075ff] text-[#8075ff] transition-colors hover:bg-[#8075ff] hover:text-white ${focus}`}
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-default)] border border-[var(--color-primary)] text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:bg-[var(--color-primary)] hover:text-white ${focus}`}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

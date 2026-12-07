@@ -10,7 +10,7 @@ import FeatureItem from "@/components/FeatureItem";
 import ServiceCard from "@/components/ServiceCard";
 import Newsletter from "@/components/Newsletter";
 import { services } from "@/lib/site";
-import { container, textMuted } from "@/lib/ui";
+import { card, container, sectionPad, textMuted } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -44,7 +44,7 @@ export default function ServicesPage() {
       />
 
       {/* Feature strip */}
-      <section className="py-16 md:py-20">
+      <section className={sectionPad}>
         <div className={container}>
           <div className="grid gap-10 md:grid-cols-3">
             {features.map((f, i) => (
@@ -57,7 +57,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Service cards */}
-      <section className="relative overflow-hidden border-t border-white/5 bg-[#121214] py-16 md:py-24">
+      <section className={`relative overflow-hidden border-t border-white/5 bg-[var(--color-surface-alt)] ${sectionPad}`}>
         <div aria-hidden="true" className="dot-field pointer-events-none absolute inset-y-0 right-0 w-1/3" />
         <div className={`${container} relative`}>
           <SectionHeading
@@ -73,7 +73,7 @@ export default function ServicesPage() {
           </div>
 
           <FadeIn className="mt-12">
-            <p className={`rounded-2xl border border-white/[0.07] bg-[#1b1b20] p-6 text-base ${textMuted}`}>
+            <p className={`${card} text-base ${textMuted}`}>
               Investments are subject to market risk, and returns are not guaranteed. Costs, commissions and
               eligibility vary by product; we will explain these before you decide.
             </p>

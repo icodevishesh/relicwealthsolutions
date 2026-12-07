@@ -105,17 +105,17 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="name" className={label}>Full name <span aria-hidden="true" className="text-[#8075ff]">*</span></label>
+        <label htmlFor="name" className={label}>Full name <span aria-hidden="true" className="text-[var(--color-accent)]">*</span></label>
         <input id="name" name="name" type="text" autoComplete="name" maxLength={100} required aria-required="true" aria-invalid={!!errors.name} aria-describedby={err("name")} className={input} />
         {errors.name && <p id="name-error" className={errText}>{errors.name}</p>}
       </div>
 
       <fieldset>
-        <legend className={label}>Preferred contact method <span aria-hidden="true" className="text-[#8075ff]">*</span></legend>
+        <legend className={label}>Preferred contact method <span aria-hidden="true" className="text-[var(--color-accent)]">*</span></legend>
         <div className="flex flex-wrap gap-3">
           {(["email", "phone"] as const).map((m) => (
-            <label key={m} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border px-4 text-base text-white has-[:checked]:border-[#8075ff] has-[:checked]:bg-[#8075ff]/15 border-white/15 bg-[#121214] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#8075ff]`}>
-              <input type="radio" name="method" value={m} checked={method === m} onChange={() => { setMethod(m); setErrors({}); }} className="size-4 accent-[#8075ff]" />
+            <label key={m} className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-[var(--radius-default)] border px-4 text-base text-[var(--color-text)] transition-colors duration-[300ms] ease-in-out has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-primary)]/15 border-white/15 bg-[var(--color-surface-alt)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-primary)]`}>
+              <input type="radio" name="method" value={m} checked={method === m} onChange={() => { setMethod(m); setErrors({}); }} className="size-4 accent-[var(--color-primary)]" />
               {m === "email" ? "Email" : "Phone"}
             </label>
           ))}
@@ -124,13 +124,13 @@ export default function ContactForm() {
 
       {method === "email" ? (
         <div>
-          <label htmlFor="email" className={label}>Email <span aria-hidden="true" className="text-[#8075ff]">*</span></label>
+          <label htmlFor="email" className={label}>Email <span aria-hidden="true" className="text-[var(--color-accent)]">*</span></label>
           <input id="email" name="email" type="email" autoComplete="email" required aria-required="true" aria-invalid={!!errors.email} aria-describedby={err("email")} className={input} />
           {errors.email && <p id="email-error" className={errText}>{errors.email}</p>}
         </div>
       ) : (
         <div>
-          <label htmlFor="phone" className={label}>Phone (with country code) <span aria-hidden="true" className="text-[#8075ff]">*</span></label>
+          <label htmlFor="phone" className={label}>Phone (with country code) <span aria-hidden="true" className="text-[var(--color-accent)]">*</span></label>
           <input id="phone" name="phone" type="tel" autoComplete="tel" defaultValue="+91 " required aria-required="true" aria-invalid={!!errors.phone} aria-describedby={err("phone")} className={input} />
           {errors.phone && <p id="phone-error" className={errText}>{errors.phone}</p>}
         </div>
@@ -161,10 +161,10 @@ export default function ContactForm() {
 
       <div>
         <div className="flex items-start gap-3">
-          <input id="consent" name="consent" type="checkbox" required aria-required="true" aria-invalid={!!errors.consent} aria-describedby={err("consent")} className={`mt-1 size-5 shrink-0 accent-[#8075ff] ${focus}`} />
-          <label htmlFor="consent" className="text-base text-[#c9c9d2]">
+          <input id="consent" name="consent" type="checkbox" required aria-required="true" aria-invalid={!!errors.consent} aria-describedby={err("consent")} className={`mt-1 size-5 shrink-0 accent-[var(--color-primary)] ${focus}`} />
+          <label htmlFor="consent" className="text-base text-[var(--color-text)]">
             I agree that {site.name} may use these details to respond to my enquiry, as described in the{" "}
-            <Link href="/privacy-policy" className={`text-[#8075ff] underline underline-offset-4 ${focus}`}>privacy policy</Link>.
+            <Link href="/privacy-policy" className={`text-[var(--color-link)] underline underline-offset-4 hover:text-white ${focus}`}>privacy policy</Link>.
           </label>
         </div>
         {errors.consent && <p id="consent-error" className={errText}>{errors.consent}</p>}

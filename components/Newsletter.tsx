@@ -26,9 +26,9 @@ export default function Newsletter() {
   }
 
   return (
-    <section className="pb-16 md:pb-24">
+    <section className="pb-16 md:pb-[var(--section-spacing)]">
       <div className={container}>
-        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#8f86ff] to-[#6f63f5] px-6 py-10 md:px-14 md:py-14">
+        <div className="relative overflow-hidden rounded-[calc(var(--radius-default)*5)] bg-gradient-to-br from-[#8d82ff] to-[var(--color-primary)] px-6 py-10 md:px-14 md:py-14">
           <div aria-hidden="true" className="halftone-light pointer-events-none absolute inset-0" />
           <div className="relative grid items-center gap-8 md:grid-cols-2">
             <h2 className={`${display} text-3xl font-bold leading-tight text-white md:text-4xl`}>
@@ -36,7 +36,7 @@ export default function Newsletter() {
             </h2>
             <div>
               {done ? (
-                <p className="rounded-full bg-white px-6 py-4 text-center text-base font-medium text-[#151517]" role="status">
+                <p className="rounded-[var(--radius-default)] bg-white px-6 py-4 text-center text-base font-medium text-[var(--color-bg)]" role="status">
                   Thanks — we&apos;ll keep you posted.
                 </p>
               ) : (
@@ -49,16 +49,16 @@ export default function Newsletter() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Your Email Address"
-                      className={`min-w-0 flex-1 bg-transparent px-5 text-base text-[#151517] placeholder:text-[#8a8a93] focus:outline-none`}
+                      className="min-w-0 flex-1 bg-transparent px-5 text-base text-[var(--color-bg)] placeholder:text-[var(--color-secondary)] focus:outline-none"
                     />
                     <button
                       type="submit"
-                      className={`shrink-0 rounded-full bg-[#8075ff] px-6 py-3 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#6f63f5] ${focus}`}
+                      className={`btn-gradient shrink-0 rounded-full px-7 py-3 text-sm font-semibold uppercase tracking-[1.5px] text-white ${focus}`}
                     >
                       Submit
                     </button>
                   </div>
-                  {error && <p className="mt-2 px-2 text-sm text-white">{error}</p>}
+                  {error && <p className="mt-2 px-2 text-sm text-[var(--color-accent)]">{error}</p>}
                 </form>
               )}
             </div>

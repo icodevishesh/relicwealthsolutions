@@ -18,13 +18,13 @@ const quickLinks = [
 ];
 
 export default function Footer() {
-  const linkClass = `rounded-sm text-[#9a9aa6] underline-offset-4 transition-colors hover:text-white hover:underline ${focus}`;
-  const heading = `${display} text-base font-semibold text-[#8075ff]`;
+  const linkClass = `rounded-[var(--radius-default)] text-[var(--color-secondary)] underline-offset-4 transition-colors duration-[300ms] ease-in-out hover:text-[var(--color-link)] hover:underline ${focus}`;
+  const heading = `${display} text-base font-semibold text-[var(--color-primary)]`;
   return (
-    <footer className="border-t border-white/5 bg-[#121214] text-[#9a9aa6]">
+    <footer className="border-t border-white/5 bg-[var(--color-surface-alt)] text-[var(--color-secondary)]">
       <div className={`${container} grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr_1.1fr]`}>
         <div>
-          <Link href="/" className={`inline-flex rounded-md ${focus}`}>
+          <Link href="/" className={`inline-flex rounded-[var(--radius-default)] ${focus}`}>
             <Image
               src="/rws-white.png"
               alt="Relic Wealth Solutions Pvt. Ltd."
@@ -74,7 +74,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[#9a9aa6] transition-colors hover:border-[#8075ff] hover:text-[#8075ff] ${focus}`}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-default)] border border-white/10 text-[var(--color-secondary)] transition-colors duration-[300ms] ease-in-out hover:border-[var(--color-primary)] hover:text-[var(--color-link)] ${focus}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
@@ -85,7 +85,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[#9a9aa6] transition-colors hover:border-[#8075ff] hover:text-[#8075ff] ${focus}`}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-default)] border border-white/10 text-[var(--color-secondary)] transition-colors duration-[300ms] ease-in-out hover:border-[var(--color-primary)] hover:text-[var(--color-link)] ${focus}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -98,7 +98,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/5">
-        <div className={`${container} flex flex-col gap-3 py-6 text-sm leading-[22px] text-[#73737e] sm:flex-row sm:items-center sm:justify-between`}>
+        <div className={`${container} flex flex-col gap-3 py-6 text-sm leading-[22px] text-[var(--color-secondary)] sm:flex-row sm:items-center sm:justify-between`}>
           <p>© {new Date().getFullYear()} RELIC WEALTH SOLUTIONS Pvt. Ltd. All rights reserved.</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:justify-end">
             <Link href="/privacy-policy" className={linkClass}>Privacy Policy</Link>

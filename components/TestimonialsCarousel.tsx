@@ -38,41 +38,49 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
         if (!regionRef.current?.contains(e.relatedTarget as Node)) setPaused(false);
       }}
     >
-      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#8f86ff] to-[#6f63f5] px-6 py-12 md:px-16 md:py-16">
-        <Quote className="mx-auto h-10 w-10 fill-white/90 text-white/90" aria-hidden="true" />
-        <div className="overflow-hidden">
-          <ul
-            className="flex transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(-${index * 100}%)` }}
-          >
-            {items.map((t, i) => (
-              <li
-                key={t.name}
-                className="w-full shrink-0 px-2"
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${i + 1} of ${total}`}
-              >
-                <figure className="mx-auto max-w-3xl text-center">
-                  <blockquote className="text-lg leading-8 text-white md:text-xl md:leading-9">
-                    “{t.quote}”
-                  </blockquote>
-                  <figcaption className="mt-8 flex items-center justify-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className={`${display} flex h-12 w-12 items-center justify-center rounded-full bg-white/20 text-lg font-semibold text-white`}
-                    >
-                      {t.name.replace(/[^A-Za-z]/g, "").charAt(0) || "•"}
-                    </span>
-                    <span className="text-left">
-                      <span className="block text-base font-semibold text-white">{t.name}</span>
-                      <span className="block text-sm text-white/80">{t.role}</span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
+      <div className="relative pt-8">
+        <div
+          aria-hidden="true"
+          className="animate-bob-hover absolute left-1/2 top-0 z-10 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full border-4 border-[var(--color-bg)] bg-[var(--color-surface-elevated)] shadow-[0_10px_28px_rgba(21,21,24,0.6)]"
+        >
+          <Quote className="h-7 w-7 text-[var(--color-accent)]" strokeWidth={1.75} />
+        </div>
+
+        <div className="slanted-panel relative overflow-hidden rounded-[calc(var(--radius-default)*5)] bg-gradient-to-br from-[#887cff] via-[var(--color-primary)] to-[#5c4ef5] px-6 pb-14 pt-16 md:px-16 md:pb-16 md:pt-20">
+          <div className="overflow-hidden">
+            <ul
+              className="flex transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(-${index * 100}%)` }}
+            >
+              {items.map((t, i) => (
+                <li
+                  key={t.name}
+                  className="w-full shrink-0 px-2"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${i + 1} of ${total}`}
+                >
+                  <figure className="mx-auto max-w-3xl text-center">
+                    <blockquote className="text-lg leading-8 text-white md:text-xl md:leading-9">
+                      “{t.quote}”
+                    </blockquote>
+                    <figcaption className="mt-8 flex items-center justify-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className={`${display} flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-bg)]/25 text-lg font-semibold text-white ring-2 ring-white/30`}
+                      >
+                        {t.name.replace(/[^A-Za-z]/g, "").charAt(0) || "•"}
+                      </span>
+                      <span className="text-left">
+                        <span className="block font-[family-name:var(--font-heading)] text-base font-bold text-[#151518]">{t.name}</span>
+                        <span className="block text-sm font-medium text-white/90">{t.role}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -86,8 +94,8 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
               aria-selected={i === index}
               aria-label={`Go to testimonial ${i + 1}`}
               onClick={() => go(i)}
-              className={`h-2.5 rounded-full transition-all duration-200 ${focus} ${
-                i === index ? "w-6 bg-[#8075ff]" : "w-2.5 bg-white/20 hover:bg-white/40"
+              className={`h-2.5 rounded-full transition-all duration-[300ms] ease-in-out ${focus} ${
+                i === index ? "w-6 bg-[var(--color-accent)]" : "w-2.5 bg-white/20 hover:bg-white/40"
               }`}
             />
           ))}
@@ -98,7 +106,7 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
             type="button"
             onClick={prev}
             aria-label="Previous testimonial"
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#8075ff] text-[#8075ff] transition-colors hover:bg-[#8075ff] hover:text-white ${focus}`}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-primary)] text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:bg-[var(--color-primary)] hover:text-white ${focus}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -108,7 +116,7 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
             type="button"
             onClick={next}
             aria-label="Next testimonial"
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#8075ff] text-[#8075ff] transition-colors hover:bg-[#8075ff] hover:text-white ${focus}`}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-primary)] text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:bg-[var(--color-primary)] hover:text-white ${focus}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

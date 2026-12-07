@@ -5,7 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import ContactForm from "@/components/ContactForm";
 import Newsletter from "@/components/Newsletter";
 import { site } from "@/lib/site";
-import { container, display, textMuted } from "@/lib/ui";
+import { container, display, h2, linkClass, sectionPad, textMuted } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Contact us",
@@ -15,15 +15,15 @@ export const metadata: Metadata = {
 function ContactRow({ icon: Icon, label, value, href }: { icon: LucideIcon; label: string; value: string; href?: string }) {
   return (
     <div className="flex items-center gap-4">
-      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#8075ff]/15 text-[#8075ff] ring-1 ring-inset ring-[#8075ff]/30">
+      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[calc(var(--radius-default)*2)] bg-[var(--color-primary)]/15 text-[var(--color-primary)] ring-1 ring-inset ring-[var(--color-primary)]/35">
         <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
       </span>
       <div>
-        <p className="font-semibold text-[#8075ff]">{label}</p>
+        <p className="font-semibold text-[var(--color-accent)]">{label}</p>
         {href ? (
-          <a href={href} className="text-base text-[#cfcfd6] underline-offset-4 hover:text-white hover:underline">{value}</a>
+          <a href={href} className={`text-base ${linkClass}`}>{value}</a>
         ) : (
-          <p className="text-base text-[#cfcfd6]">{value}</p>
+          <p className="text-base text-[var(--color-text)]">{value}</p>
         )}
       </div>
     </div>
@@ -36,11 +36,11 @@ export default function ContactPage() {
     <>
       <PageHeader eyebrow="Contact" title="Start a conversation" />
 
-      <section className="py-16 md:py-24">
+      <section className={sectionPad}>
         <div className={`${container} grid gap-12 lg:grid-cols-12`}>
           <aside className="lg:col-span-5">
             <FadeIn>
-              <h2 className={`${display} text-3xl font-bold text-white md:text-4xl`}>Get In Touch</h2>
+              <h2 className={h2}>Get In Touch</h2>
               <p className={`mt-4 text-lg ${textMuted}`}>
                 Tell us a little about what you would like to discuss. We&apos;ll respond using the contact method you choose.
               </p>

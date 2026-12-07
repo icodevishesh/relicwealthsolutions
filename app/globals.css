@@ -1,27 +1,65 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+
+  /* Colors */
+  --color-bg: #151518;
+  --color-surface: #1b1b20;
+  --color-surface-alt: #121215;
+  --color-surface-elevated: #221f3a;
+  --color-primary: #7669FE;
+  --color-primary-hover: #6557f5;
+  --color-secondary: #818A91;
+  --color-accent: #FFC402;
+  --color-text: #D4D4D4;
+  --color-link: #8176FF;
+
+  /* Typography */
+  --font-heading: var(--font-montserrat), "Montserrat", sans-serif;
+  --font-body: var(--font-work-sans), "Work Sans", sans-serif;
+
+  --font-size-h1: 60px;
+  --font-size-h2: 46px;
+  --font-size-body: 18px;
+
+  /* Layout */
+  --spacing-unit: 4px;
+  --radius-default: 5px;
+
+  /* Suggested reusable values */
+  --container-width: 1200px;
+  --section-spacing: 100px;
+  --transition-default: 300ms ease;
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--color-bg);
 }
 
 body {
-  background-color: #151517;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
 }
 
 /* ------------------------------------------------------------------ */
-/* Decorative background patterns used across the dark redesign.      */
+/* Decorative background patterns used across the dark theme.         */
 /* ------------------------------------------------------------------ */
 
 /* Dark purple gradient used behind the page banners / hero. */
 .hero-banner {
   background:
-    radial-gradient(90% 120% at 15% 0%, rgba(128, 117, 255, 0.28) 0%, transparent 55%),
-    linear-gradient(180deg, #1b1836 0%, #17162a 45%, #151517 100%);
+    radial-gradient(90% 120% at 15% 0%, rgba(118, 105, 254, 0.28) 0%, transparent 55%),
+    linear-gradient(180deg, #1b1836 0%, #17162a 45%, var(--color-bg) 100%);
 }
 
 /* Purple halftone dot field (top-left of banners), fading toward centre. */
 .halftone {
-  background-image: radial-gradient(rgba(128, 117, 255, 0.55) 1.6px, transparent 1.8px);
+  background-image: radial-gradient(rgba(118, 105, 254, 0.55) 1.6px, transparent 1.8px);
   background-size: 20px 20px;
   -webkit-mask-image: radial-gradient(ellipse 65% 90% at 0% 0%, #000 0%, transparent 72%);
   mask-image: radial-gradient(ellipse 65% 90% at 0% 0%, #000 0%, transparent 72%);
@@ -37,7 +75,7 @@ body {
 
 /* Diagonal dotted "swoosh" seen at the right edge of some sections. */
 .dot-field {
-  background-image: radial-gradient(rgba(128, 117, 255, 0.4) 1.4px, transparent 1.6px);
+  background-image: radial-gradient(rgba(118, 105, 254, 0.4) 1.4px, transparent 1.6px);
   background-size: 22px 22px;
   -webkit-mask-image: radial-gradient(ellipse 70% 80% at 100% 50%, #000 0%, transparent 70%);
   mask-image: radial-gradient(ellipse 70% 80% at 100% 50%, #000 0%, transparent 70%);
@@ -46,9 +84,141 @@ body {
 /* Subtle grid pattern used in the homepage hero background. */
 .hero-grid {
   background-image:
-    linear-gradient(to right, rgba(128, 117, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(128, 117, 255, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(118, 105, 254, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(118, 105, 254, 0.08) 1px, transparent 1px);
   background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/* iZPAY-style entrance, bob, gradient-sweep & slanted frame motion.  */
+/* ------------------------------------------------------------------ */
+
+@keyframes bob {
+  0% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes bob-hang {
+  100% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-bob-hover {
+  transition: transform var(--transition-default);
+}
+
+.animate-bob-hover:hover {
+  animation:
+    bob-hang 0.3s ease-out forwards,
+    bob 1.5s ease-in-out 0.3s infinite alternate;
+}
+
+/* Primary gradient pill button matching iZPAY's sweeping hover-gradient */
+.btn-gradient {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(60deg, var(--color-primary) 0%, #5849ff 85%);
+  transition:
+    transform var(--transition-default),
+    box-shadow var(--transition-default);
+}
+
+.btn-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #5849ff 0%, #6455ff 100%);
+  opacity: 0;
+  transition: opacity var(--transition-default);
+  z-index: -1;
+}
+
+.btn-gradient:hover::before {
+  opacity: 1;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(118, 105, 254, 0.65);
+}
+
+/* Service card sweeping gradient hover (.hover-from-left.hover-gradient) */
+.service-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(110% 90% at 100% 0%, rgba(118, 105, 254, 0.16) 0%, transparent 60%),
+    linear-gradient(180deg, #1d1b2c 0%, var(--color-surface) 100%);
+  transition:
+    transform var(--transition-default),
+    border-color var(--transition-default),
+    box-shadow var(--transition-default);
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(118, 105, 254, 0.22) 0%, rgba(88, 73, 255, 0.08) 55%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 420ms ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.service-card:hover::before {
+  transform: translateX(0%);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(118, 105, 254, 0.55);
+  box-shadow: 0 22px 45px -24px rgba(118, 105, 254, 0.6);
+}
+
+/* Slanted perspective container used on the testimonial block & feature visuals */
+.slanted-panel {
+  clip-path: polygon(0 4%, 100% 0%, 100% 96%, 0% 100%);
+}
+
+.slanted-media {
+  clip-path: polygon(4% 0%, 100% 3%, 96% 100%, 0% 96%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-bob-hover:hover {
+    animation: none !important;
+    transform: none !important;
+  }
+  .service-card::before,
+  .btn-gradient::before {
+    transition: none !important;
+  }
 }

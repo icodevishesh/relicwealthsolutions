@@ -28,14 +28,14 @@ export default function Header() {
   }, [open]);
 
   const linkClass = (href: string) =>
-    `rounded-md px-3 py-2 text-sm font-medium uppercase tracking-wide transition-colors ${
-      pathname === href ? "text-[#8075ff]" : "text-[#c9c9d2] hover:text-white"
+    `rounded-[var(--radius-default)] px-3 py-2 font-[family-name:var(--font-heading)] text-sm font-medium uppercase tracking-[0.6px] transition-colors duration-[300ms] ease-in-out ${
+      pathname === href ? "text-[var(--color-primary)]" : "text-white/90 hover:text-[var(--color-link)]"
     } ${focus}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-[#151517]/90 backdrop-blur">
-      <div className={`${container} flex h-16 items-center justify-between lg:h-20`}>
-        <Link href="/" className={`inline-flex items-center rounded-md ${focus}`}>
+    <header className="sticky top-0 z-40 border-b border-white/5 bg-[var(--color-bg)]/90 backdrop-blur-md">
+      <div className={`${container} flex h-16 items-center justify-between lg:h-[90px]`}>
+        <Link href="/" className={`inline-flex items-center rounded-[var(--radius-default)] ${focus}`}>
           <Image
             src="/rws-white.png"
             alt="Relic Wealth Solutions Pvt. Ltd."
@@ -46,15 +46,15 @@ export default function Header() {
           />
         </Link>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          <nav aria-label="Primary" className="flex items-center gap-1">
-            {navLinks.map((n) => (
-              <Link key={n.href} href={n.href} aria-current={pathname === n.href ? "page" : undefined} className={linkClass(n.href)}>
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+        <nav aria-label="Primary" className="hidden items-center gap-4 lg:flex">
+          {navLinks.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={pathname === n.href ? "page" : undefined} className={linkClass(n.href)}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
 
+        <div className="hidden lg:block">
           <Link href="/contact" className={btnPrimary}>
             Contact Us
           </Link>
@@ -67,7 +67,7 @@ export default function Header() {
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
-          className={`inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white lg:hidden ${focus}`}
+          className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-default)] border border-white/15 text-white lg:hidden ${focus}`}
         >
           {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -76,7 +76,7 @@ export default function Header() {
       <nav
         id="mobile-nav"
         aria-label="Mobile"
-        className={`${open ? "block" : "hidden"} border-t border-white/5 bg-[#151517] lg:hidden`}
+        className={`${open ? "block" : "hidden"} border-t border-white/5 bg-[var(--color-bg)] lg:hidden`}
       >
         <ul className={`${container} flex flex-col gap-1 py-4`}>
           {navLinks.map((n) => (

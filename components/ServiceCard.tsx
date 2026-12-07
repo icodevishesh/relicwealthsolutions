@@ -21,35 +21,37 @@ export default function ServiceCard({
   icon: Icon,
   detailed = false,
   delay = 0,
+  direction = "left",
 }: {
   service: Service;
   icon?: LucideIcon;
   detailed?: boolean;
   delay?: number;
+  direction?: "up" | "left" | "right" | "fade";
 }) {
   return (
-    <FadeIn delay={delay} className="h-full">
+    <FadeIn delay={delay} direction={direction} className="h-full">
       <article
         id={detailed ? service.slug : undefined}
-        className={`group flex h-full flex-col rounded-2xl border border-white/[0.07] bg-gradient-to-b from-[#221f3a] to-[#17171c] p-6 md:p-7 ${cardHover} ${detailed ? "scroll-mt-28" : ""}`}
+        className={`service-card group flex h-full flex-col rounded-[calc(var(--radius-default)*3)] border border-white/[0.08] p-7 md:p-8 ${detailed ? "scroll-mt-28" : ""}`}
       >
         {Icon && (
-          <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#8075ff]/15 text-[#8075ff] ring-1 ring-inset ring-[#8075ff]/30">
-            <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+          <span className="animate-bob-hover mb-6 inline-flex h-12 w-12 items-center justify-center rounded-[calc(var(--radius-default)*2)] bg-[var(--color-primary)]/15 text-[var(--color-primary)] ring-1 ring-inset ring-[var(--color-primary)]/35">
+            <Icon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
           </span>
         )}
-        <h3 className={`${display} text-lg font-semibold text-[#8075ff] md:text-xl`}>{service.title}</h3>
+        <h3 className={`${display} text-lg font-semibold text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out group-hover:text-white md:text-xl`}>{service.title}</h3>
         <p className={`mt-3 text-base ${textMuted}`}>{service.summary}</p>
 
         {detailed && service.audience && (
           <>
-            <p className={`mt-5 ${eyebrow} text-xs`}>Who it&apos;s for</p>
-            <p className="mt-1 text-base text-[#cfcfd6]">{service.audience}</p>
+            <p className={`mt-5 ${eyebrow}`}>Who it&apos;s for</p>
+            <p className="mt-1 text-base text-[var(--color-text)]">{service.audience}</p>
           </>
         )}
         {detailed && service.includes && (
           <>
-            <p className={`mt-5 ${eyebrow} text-xs`}>What it includes</p>
+            <p className={`mt-5 ${eyebrow}`}>What it includes</p>
             <ul className={`mt-2 list-disc space-y-1 pl-5 text-base ${textMuted}`}>
               {service.includes.map((i) => (
                 <li key={i}>{i}</li>
@@ -66,10 +68,10 @@ export default function ServiceCard({
         ) : (
           <Link
             href={`/services#${service.slug}`}
-            className={`inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-[#8075ff] transition-colors hover:text-[#a79dff] ${focus}`}
+            className={`inline-flex items-center gap-2 rounded-[var(--radius-default)] text-sm font-semibold text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:text-[var(--color-accent)] ${focus}`}
           >
             Learn more
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-[300ms] ease-in-out group-hover:translate-x-1" aria-hidden="true" />
           </Link>
         )}
       </article>

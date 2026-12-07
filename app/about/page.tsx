@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Eye, Target, HeartHandshake } from "lucide-react";
+import { Eye, Target, HeartHandshake, ShieldCheck } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import PageHeader from "@/components/PageHeader";
 import SectionHeading from "@/components/SectionHeading";
 import FeatureItem from "@/components/FeatureItem";
 import TeamCarousel from "@/components/TeamCarousel";
 import Newsletter from "@/components/Newsletter";
-import Placeholder from "@/components/Placeholder";
-import { btnPrimary, container, display, eyebrow, h2, textMuted } from "@/lib/ui";
+import { btnPrimary, container, display, eyebrow, h2, sectionPad, textMuted } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -71,7 +70,7 @@ export default function AboutPage() {
       />
 
       {/* Mission */}
-      <section className="relative overflow-hidden py-16 md:py-24">
+      <section className={`relative overflow-hidden ${sectionPad}`}>
         <div className={`${container} grid items-center gap-10 lg:grid-cols-12`}>
           <FadeIn className="order-2 lg:order-1 lg:col-span-6">
             <p className={eyebrow}>Our mission</p>
@@ -90,17 +89,39 @@ export default function AboutPage() {
             </div>
           </FadeIn>
 
-          <FadeIn delay={120} className="order-1 lg:order-2 lg:col-span-6">
-            <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div aria-hidden="true" className="absolute -right-6 -bottom-6 h-56 w-56 rounded-full bg-[#8075ff]/25 blur-[70px]" />
-              <Placeholder className="aspect-[4/5] w-full" label="About image" />
+          <FadeIn direction="right" delay={120} className="order-1 lg:order-2 lg:col-span-6">
+            <div className="relative mx-auto max-w-[440px] pb-6 pr-6">
+              {/* Offset purple backdrop block matching new-design/about-us.png */}
+              <div
+                aria-hidden="true"
+                className="absolute bottom-0 right-0 h-[85%] w-[85%] rounded-[calc(var(--radius-default)*5)] bg-gradient-to-br from-[#8c80ff] to-[var(--color-primary)] opacity-85"
+              />
+              <div className="slanted-media relative rounded-[calc(var(--radius-default)*5)] border border-white/15 bg-gradient-to-br from-[#23203d] via-[#1a1929] to-[#131318] p-8 shadow-2xl">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary)]/20 text-[var(--color-accent)]">
+                  <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <p className={`${display} mt-6 text-3xl font-bold text-white`}>30+ Years</p>
+                <p className={`mt-2 text-base ${textMuted}`}>
+                  Combined experience guiding individuals, families, and businesses across India&apos;s lending and wealth landscape.
+                </p>
+                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/10 pt-6">
+                  <div>
+                    <p className={`${display} text-xl font-bold text-[var(--color-link)]`}>7+</p>
+                    <p className="text-xs uppercase tracking-wider text-[var(--color-secondary)]">Loan Solutions</p>
+                  </div>
+                  <div>
+                    <p className={`${display} text-xl font-bold text-[var(--color-accent)]`}>100%</p>
+                    <p className="text-xs uppercase tracking-wider text-[var(--color-secondary)]">Plain-Language Clarity</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </FadeIn>
         </div>
       </section>
 
       {/* Values */}
-      <section className="border-y border-white/5 bg-[#121214] py-16 md:py-24">
+      <section className={`border-y border-white/5 bg-[var(--color-surface-alt)] ${sectionPad}`}>
         <div className={container}>
           <SectionHeading align="center" title="What guides our work." className="mb-12" />
           <div className="grid gap-10 md:grid-cols-3">
@@ -114,7 +135,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="py-16 md:py-24">
+      <section className={sectionPad}>
         <div className={container}>
           <SectionHeading
             align="center"
@@ -127,12 +148,12 @@ export default function AboutPage() {
       </section>
 
       {/* Closing CTA */}
-      <section className="pb-16 md:pb-24">
+      <section className="pb-16 md:pb-[var(--section-spacing)]">
         <div className={container}>
-          <div className="relative overflow-hidden rounded-[28px] border border-[#8075ff]/30 bg-gradient-to-b from-[#221f3a] to-[#17171c] px-6 py-14 text-center md:px-16 md:py-20">
-            <div aria-hidden="true" className="absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-[#8075ff]/25 blur-[70px]" />
+          <div className="relative overflow-hidden rounded-[calc(var(--radius-default)*5)] border border-[var(--color-primary)]/35 bg-gradient-to-b from-[var(--color-surface-elevated)] to-[var(--color-surface)] px-6 py-14 text-center md:px-16 md:py-20">
+            <div aria-hidden="true" className="absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-[var(--color-primary)]/25 blur-[70px]" />
             <FadeIn className="relative">
-              <h2 className={`${display} text-[30px] font-bold leading-tight text-white md:text-[42px]`}>
+              <h2 className={h2}>
                 Let&apos;s plan your next step together.
               </h2>
               <p className={`mx-auto mt-4 max-w-xl text-lg ${textMuted}`}>
