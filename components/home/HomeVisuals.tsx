@@ -27,24 +27,24 @@ export function HeroVisual() {
         <div className={`${glass} relative ml-auto w-full max-w-[340px] rounded-[34px] p-5 sm:max-w-[300px] sm:p-6 xl:max-w-[340px]`} role="img" aria-label="Example home loan application screen">
           <div className="flex items-center justify-between text-xs text-[var(--color-secondary)]">
             <span className="font-semibold text-white">Relic One</span>
-            <span className="rounded-full bg-[var(--color-primary)]/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-link)]">Example</span>
+            <span className="rounded-full bg-[var(--color-primary)]/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-link)]">Example</span>
           </div>
           <p className="mt-5 text-xs uppercase tracking-[0.18em] text-[var(--color-secondary)]">Home loan</p>
           <p className={`${display} mt-1 text-3xl font-semibold text-white`}>{formatINR(EXAMPLE.principal)}</p>
 
           <div className="mt-5 grid grid-cols-2 gap-3">
             <div className="rounded-2xl bg-black/30 p-3">
-              <p className="text-[11px] text-[var(--color-secondary)]">Estimated EMI</p>
+              <p className="text-xs text-[var(--color-secondary)]">Estimated EMI</p>
               <p className="mt-1 text-base font-semibold text-white">{formatINR(exampleEmi)}</p>
             </div>
             <div className="rounded-2xl bg-black/30 p-3">
-              <p className="text-[11px] text-[var(--color-secondary)]">Tenure</p>
+              <p className="text-xs text-[var(--color-secondary)]">Tenure</p>
               <p className="mt-1 text-base font-semibold text-white">{EXAMPLE.years} years</p>
             </div>
           </div>
 
           <div className="mt-5">
-            <div className="flex justify-between text-[11px] text-[var(--color-secondary)]">
+            <div className="flex justify-between text-xs text-[var(--color-secondary)]">
               <span>Application progress</span>
               <span className="text-[var(--color-link)]">Lender match</span>
             </div>
@@ -65,7 +65,7 @@ export function HeroVisual() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[10px] text-[var(--color-secondary)]">
+          <p className="mt-4 text-xs text-[var(--color-secondary)]">
             Illustrative only: {EXAMPLE.rate}% p.a. example rate, not an offer.
           </p>
         </div>
@@ -83,7 +83,7 @@ export function HeroVisual() {
         </div>
       </FadeIn>
 
-      <FadeIn direction="up" delay={200} className="mt-4 sm:absolute sm:left-0 sm:top-16 sm:mt-0 sm:w-44 xl:w-52">
+      <FadeIn direction="up" delay={200} className="hidden sm:absolute sm:block sm:left-0 sm:top-16 sm:mt-0 sm:w-44 xl:w-52">
         <div className="animate-bob-hover rounded-[calc(var(--radius-default)*4)] bg-gradient-to-br from-[#8176FF] to-[#6B5EFF] p-4 shadow-[0_20px_45px_-15px_rgba(107,94,255,0.7)]">
           <Compass className="h-6 w-6 text-white" aria-hidden="true" />
           <p className={`${display} mt-3 text-base font-semibold text-white`}>Guided process</p>
@@ -124,7 +124,7 @@ export function TrackerPhone() {
                     </span>
                     <p className={`text-sm font-semibold ${done || active ? "text-white" : "text-[var(--color-secondary)]"}`}>
                       {s.name}
-                      {active && <span className="ml-2 rounded-full bg-[var(--color-accent)]/15 px-2 py-0.5 text-[10px] font-semibold text-[var(--color-accent)]">In progress</span>}
+                      {active && <span className="ml-2 rounded-full bg-[var(--color-accent)]/15 px-2 py-0.5 text-[11px] font-semibold text-[var(--color-accent)]">In progress</span>}
                     </p>
                     <p className="mt-0.5 text-xs text-[var(--color-secondary)]">{s.desc}</p>
                   </li>
@@ -168,7 +168,7 @@ export function PartnerVisual() {
               <div key={k} className="rounded-2xl bg-black/30 p-3">
                 <Icon className="h-4 w-4 text-[var(--color-link)]" aria-hidden="true" />
                 <p className={`${display} mt-2 text-xl font-semibold text-white`}>{v}</p>
-                <p className="text-[11px] text-[var(--color-secondary)]">{k}</p>
+                <p className="text-xs text-[var(--color-secondary)]">{k}</p>
               </div>
             ))}
           </div>
@@ -180,7 +180,7 @@ export function PartnerVisual() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[10px] text-[var(--color-secondary)]">Example figures for illustration.</p>
+          <p className="mt-4 text-xs text-[var(--color-secondary)]">Example figures for illustration.</p>
         </div>
       </FadeIn>
 

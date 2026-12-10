@@ -53,7 +53,7 @@ export default function Newsletter() {
                     />
                     <button
                       type="submit"
-                      className={`btn-gradient shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[1.2px] text-white sm:px-7 sm:py-3 sm:text-sm sm:tracking-[1.5px] ${focus}`}
+                      className={`btn-gradient min-h-11 shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[1.2px] text-white sm:px-7 sm:py-3 sm:text-sm sm:tracking-[1.5px] ${focus}`}
                     >
                       Submit
                     </button>

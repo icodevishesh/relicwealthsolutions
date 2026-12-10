@@ -157,7 +157,19 @@ export default function Header() {
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // The open menu overlays the page; stop the page scrolling underneath it.
+    const root = document.documentElement;
+    const prevOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    // Close if the viewport grows to the desktop layout, where the panel is hidden.
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onMq = () => mq.matches && setOpen(false);
+    mq.addEventListener("change", onMq);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      root.style.overflow = prevOverflow;
+      mq.removeEventListener("change", onMq);
+    };
   }, [open]);
 
   const linkBase = `whitespace-nowrap rounded-[var(--radius-default)] px-2 py-2 font-[family-name:var(--font-heading)] text-[13px] font-medium uppercase tracking-[0.4px] transition-colors duration-[300ms] ease-in-out xl:px-3.5 xl:text-sm xl:tracking-[0.6px] ${focus}`;
@@ -228,7 +240,7 @@ export default function Header() {
         id="mobile-nav"
         aria-label="Mobile"
         aria-hidden={!open}
-        className={`grid overflow-hidden border-white/5 bg-[var(--color-bg)]/95 backdrop-blur-md transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+        className={`absolute inset-x-0 top-full grid overflow-hidden border-white/5 bg-[var(--color-bg)] transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
           open ? "grid-rows-[1fr] border-t opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
         }`}
       >

@@ -35,7 +35,7 @@ function Field({ id, title, value, min, max, step, unit, onChange, display }: Fi
           step={step}
           value={clamp(value, min, max)}
           onChange={(e) => onChange(Number(e.target.value))}
-          className={`h-2 w-full cursor-pointer accent-[var(--color-primary)] ${focus}`}
+          className={`h-8 w-full cursor-pointer touch-pan-y accent-[var(--color-primary)] ${focus}`}
         />
         <div className="relative w-full shrink-0 sm:w-36">
           <input

@@ -68,7 +68,7 @@ export default function ServiceCard({
         ) : (
           <Link
             href={`/services#${service.slug}`}
-            className={`inline-flex items-center gap-2 rounded-[var(--radius-default)] text-sm font-semibold text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:text-[var(--color-accent)] ${focus}`}
+            className={`-my-2 inline-flex items-center gap-2 self-start rounded-[var(--radius-default)] py-2.5 text-sm font-semibold text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:text-[var(--color-accent)] ${focus}`}
           >
             Learn more
             <ArrowRight className="h-4 w-4 transition-transform duration-[300ms] ease-in-out group-hover:translate-x-1" aria-hidden="true" />

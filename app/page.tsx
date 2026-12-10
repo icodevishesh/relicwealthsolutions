@@ -58,16 +58,16 @@ export default function HomePage() {
     <>
       {/* 1 · HERO — sits under the transparent header, like the reference */}
       <section className="home-hero relative -mt-[var(--header-h)] overflow-hidden pt-[var(--header-h)]">
-        <div className={`${container} grid items-center gap-12 pb-12 pt-6 sm:pb-16 sm:pt-8 lg:min-h-[min(600px,calc(100svh-var(--header-h)))] lg:grid-cols-2 lg:gap-8 lg:pb-16 lg:pt-6`}>
+        <div className={`${container} grid items-center gap-10 pb-10 pt-4 sm:pb-16 sm:pt-8 lg:min-h-[min(600px,calc(100svh-var(--header-h)))] lg:grid-cols-2 lg:gap-8 lg:pb-16 lg:pt-6`}>
           <div>
             <HeroTitle />
-            <p className={`mt-6 max-w-xl text-lg ${textMuted}`}>
+            <p className={`mt-5 max-w-xl text-base sm:mt-6 sm:text-lg ${textMuted}`}>
               Home, property, car, personal and business loans from leading banks and NBFCs. We compare your options, prepare your
               documents and stay with you from application to disbursal.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link href="/contact" className={btnPrimary}>Apply for a loan</Link>
-              <Link href="/emi-calculator" className={btnSecondary}>Check your EMI</Link>
+            <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <Link href="/contact" className={`${btnPrimary} w-full sm:w-auto`}>Apply for a loan</Link>
+              <Link href="/emi-calculator" className={`${btnSecondary} w-full sm:w-auto`}>Check your EMI</Link>
             </div>
           </div>
           <HeroVisual />
@@ -95,7 +95,7 @@ export default function HomePage() {
 
       {/* 3 · TRACK EVERY STEP — phone left, copy + three features right */}
       <section className={sectionY}>
-        <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
+        <div className={`${container} grid items-center gap-10 sm:gap-14 lg:grid-cols-2`}>
           <TrackerPhone />
           <div>
             <p className={eyebrow}>Your loan journey</p>
@@ -104,7 +104,7 @@ export default function HomePage() {
               From the first conversation to the day funds reach you, every application is tracked in our loan management platform,
               so you always know what happens next and what is needed from you.
             </p>
-            <div className="mt-10 grid gap-8 sm:grid-cols-3 sm:gap-6">
+            <div className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-3">
               {journeyFeatures.map(({ t, d, Icon }) => (
                 <div key={t} className="animate-bob-hover">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary)]/15 text-[var(--color-link)] ring-1 ring-inset ring-[var(--color-primary)]/35">
@@ -121,7 +121,7 @@ export default function HomePage() {
 
       {/* 4 · CHANNEL PARTNERS — copy left, layered collage right */}
       <section id="partners" className={`scroll-mt-24 ${sectionY}`}>
-        <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
+        <div className={`${container} grid items-center gap-10 sm:gap-14 lg:grid-cols-2`}>
           <div>
             <p className={eyebrow}>Channel partners</p>
             <h2 className={`${h2} mt-4`}>Grow with us as a Relic Wealth channel partner</h2>
@@ -147,7 +147,7 @@ export default function HomePage() {
             title="A loan for every stage of life and business"
             lead="Choose the loan that fits your goal. We help you compare lenders, understand the costs and apply with the right documents."
           />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {featured.map(({ slug, delay }) => {
               const s = bySlug.get(slug as (typeof services)[number]["slug"]);
               return s ? <ServiceCard key={slug} service={s} icon={serviceIcons[slug]} direction="left" delay={delay} /> : null;
@@ -169,14 +169,14 @@ export default function HomePage() {
       {/* 6 · TESTIMONIALS */}
       <section className={`overflow-x-clip ${sectionY}`}>
         <div className={container}>
-          <SectionHeading align="center" eyebrow="Testimonials" title="What our clients say" className="mb-12" />
+          <SectionHeading align="center" eyebrow="Testimonials" title="What our clients say" className="mb-8 sm:mb-12" />
           <TestimonialsCarousel items={[...testimonials]} />
         </div>
       </section>
 
       {/* 7 · PLATFORMS — copy + platform tiles left, product collage right */}
       <section id="platforms" className={`scroll-mt-24 overflow-hidden ${sectionY}`}>
-        <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
+        <div className={`${container} grid items-center gap-10 sm:gap-14 lg:grid-cols-2`}>
           <div>
             <p className={eyebrow}>Our platforms</p>
             <h2 className={`${h2} mt-4`}>Two CRM platforms behind every loan</h2>

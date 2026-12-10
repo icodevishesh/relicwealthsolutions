@@ -129,7 +129,7 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
       </div>
 
       <div className="mt-6 flex items-center justify-between gap-4 sm:mt-8">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Choose testimonial">
+        <div className="-ml-1.5 flex items-center" role="tablist" aria-label="Choose testimonial">
           {items.map((t, i) => (
             <button
               key={t.name}
@@ -138,10 +138,15 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
               aria-selected={i === index}
               aria-label={`Go to testimonial ${i + 1}`}
               onClick={() => go(i)}
-              className={`h-2.5 rounded-full transition-all duration-[300ms] ease-in-out ${focus} ${
-                i === index ? "w-6 bg-[var(--color-accent)]" : "w-2.5 bg-white/20 hover:bg-white/40"
-              }`}
-            />
+              className={`group flex h-11 items-center rounded-full px-1.5 ${focus}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`block h-2.5 rounded-full transition-all duration-[300ms] ease-in-out ${
+                  i === index ? "w-6 bg-[var(--color-accent)]" : "w-2.5 bg-white/20 group-hover:bg-white/40"
+                }`}
+              />
+            </button>
           ))}
         </div>
 

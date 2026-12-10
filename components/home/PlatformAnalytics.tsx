@@ -100,7 +100,7 @@ export default function PlatformAnalytics() {
           plugins: {
             legend: {
               position: legendPosition(),
-              labels: { color: "#D4D4D4", boxWidth: 12, padding: 12, font: { size: 11 } },
+              labels: { color: "#D4D4D4", boxWidth: 12, padding: 12, font: { size: 12 } },
             },
           },
         },
@@ -237,7 +237,7 @@ export default function PlatformAnalytics() {
           lead="Illustrative platform metrics showing how Relic One tracks loan distribution, funnel conversion, and partner payouts."
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-2">
           {CHART_CARDS.map((c) => (
             <FadeIn key={c.key} delay={c.delay} className="min-w-0">
               <div className={`${card} overflow-hidden`}>
@@ -252,12 +252,12 @@ export default function PlatformAnalytics() {
         </div>
 
         {/* Channel Partner KPIs */}
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-3">
           {KPIS.map((k, idx) => (
-            <FadeIn key={k.label} delay={idx * 60}>
-              <div className="animate-bob-hover rounded-[calc(var(--radius-default)*3)] border border-white/[0.08] bg-[var(--color-surface)] p-5 sm:p-6">
-                <p className={`${display} text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-[42px]`}>
-                  {k.val} <span className="text-base font-normal text-[var(--color-secondary)] sm:text-lg">{k.unit}</span>
+            <FadeIn key={k.label} delay={idx * 60} className="h-full">
+              <div className="animate-bob-hover rounded-[calc(var(--radius-default)*3)] border border-white/[0.08] h-full bg-[var(--color-surface)] p-4 sm:p-6">
+                <p className={`${display} text-2xl font-bold tracking-tight text-white sm:text-4xl md:text-[42px]`}>
+                  {k.val} <span className="mt-0.5 block text-sm font-normal text-[var(--color-secondary)] sm:mt-0 sm:inline sm:text-lg">{k.unit}</span>
                 </p>
                 <p className={`mt-1 text-sm ${textMuted}`}>{k.label}</p>
                 <p className={`mt-2 text-xs font-semibold ${k.up ? "text-emerald-400" : "text-[var(--color-accent)]"}`}>{k.trend}</p>

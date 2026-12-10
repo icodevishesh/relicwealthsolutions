@@ -17,15 +17,15 @@ const quickLinks = [
   { href: "/testimonials", label: "Testimonials" },
 ];
 
-const socialClass = `inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[var(--color-secondary)] transition-colors duration-[300ms] ease-in-out hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white ${focus}`;
+const socialClass = `inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-[var(--color-secondary)] transition-colors duration-[300ms] ease-in-out hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white ${focus}`;
 
 export default function Footer() {
-  const linkClass = `rounded-[var(--radius-default)] text-[var(--color-secondary)] underline-offset-4 transition-colors duration-[300ms] ease-in-out hover:text-[var(--color-link)] hover:underline ${focus}`;
+  const linkClass = `inline-block py-1.5 rounded-[var(--radius-default)] text-[var(--color-secondary)] underline-offset-4 transition-colors duration-[300ms] ease-in-out hover:text-[var(--color-link)] hover:underline ${focus}`;
   const heading = `${display} text-base font-semibold text-[var(--color-primary)]`;
   return (
     <footer className="border-t border-white/5 bg-[var(--color-bg)] text-[var(--color-secondary)]">
-      <div className={`${container} grid gap-10 py-14 md:grid-cols-[1.6fr_1fr_1fr_1.1fr]`}>
-        <div>
+      <div className={`${container} grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-14 md:grid-cols-[1.6fr_1fr_1fr_1.1fr]`}>
+        <div className="col-span-2 md:col-span-1">
           <Link href="/" className={`inline-flex rounded-[var(--radius-default)] ${focus}`}>
             <Image
               src="/rws-white.png"
@@ -47,7 +47,7 @@ export default function Footer() {
 
         <nav aria-label="Other pages">
           <p className={heading}>Other Pages</p>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-3 space-y-1">
             {otherPages.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className={linkClass}>{n.label}</Link>
@@ -58,7 +58,7 @@ export default function Footer() {
 
         <nav aria-label="Quick links">
           <p className={heading}>Quick Links</p>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-3 space-y-1">
             {platforms.map((p) => (
               <li key={p.href}>
                 <a href={p.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -74,10 +74,10 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <p className={heading}>Social Media</p>
           <p className="mt-4 text-base">
-            Questions about a loan? <Link className={linkClass} href="/contact">Send us an enquiry</Link> or follow us for updates.
+            Questions about a loan? <Link className={linkClass.replace("inline-block py-1.5 ", "")} href="/contact">Send us an enquiry</Link> or follow us for updates.
           </p>
           <div className="mt-5 flex items-center gap-3">
             <a
