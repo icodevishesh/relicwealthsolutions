@@ -28,11 +28,11 @@ export default function Newsletter() {
   return (
     <section className="pb-16 md:pb-[var(--section-spacing)]">
       <div className={container}>
-        <div className="relative overflow-hidden rounded-[calc(var(--radius-default)*5)] bg-gradient-to-br from-[#8d82ff] to-[var(--color-primary)] px-6 py-10 md:px-14 md:py-14">
-          <div aria-hidden="true" className="halftone-light pointer-events-none absolute inset-0" />
+        <div className="relative overflow-hidden rounded-[30px] bg-[linear-gradient(210deg,#8176FF_0%,#6B5EFF_100%)] px-6 py-10 md:p-[60px]">
+          <div aria-hidden="true" className="halftone-light pointer-events-none absolute inset-0 opacity-40" />
           <div className="relative grid items-center gap-8 md:grid-cols-2">
-            <h2 className={`${display} text-3xl font-bold leading-tight text-white md:text-4xl`}>
-              Keep Updated About Our Product
+            <h2 className={`${display} text-3xl font-semibold leading-tight text-white md:text-4xl`}>
+              Stay updated on loans and offers
             </h2>
             <div>
               {done ? (
@@ -41,7 +41,7 @@ export default function Newsletter() {
                 </p>
               ) : (
                 <form onSubmit={onSubmit} noValidate aria-label="Newsletter signup">
-                  <div className="flex items-center rounded-full bg-white p-1.5 shadow-sm">
+                  <div className="flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-sm sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:p-1.5">
                     <label htmlFor="newsletter-email" className="sr-only">Your email address</label>
                     <input
                       id="newsletter-email"
@@ -49,11 +49,11 @@ export default function Newsletter() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Your Email Address"
-                      className="min-w-0 flex-1 bg-transparent px-5 text-base text-[var(--color-bg)] placeholder:text-[var(--color-secondary)] focus:outline-none"
+                      className="min-h-10 min-w-0 flex-1 bg-transparent px-3 text-sm text-[var(--color-bg)] placeholder:text-[var(--color-secondary)] focus:outline-none sm:px-5 sm:text-base"
                     />
                     <button
                       type="submit"
-                      className={`btn-gradient shrink-0 rounded-full px-7 py-3 text-sm font-semibold uppercase tracking-[1.5px] text-white ${focus}`}
+                      className={`btn-gradient shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[1.2px] text-white sm:px-7 sm:py-3 sm:text-sm sm:tracking-[1.5px] ${focus}`}
                     >
                       Submit
                     </button>

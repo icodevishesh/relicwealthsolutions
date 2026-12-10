@@ -6,6 +6,7 @@ export const site = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "",
   address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS ?? "",
+  domain: "relicwealthsolutions",
   nav: [
     { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
@@ -13,6 +14,38 @@ export const site = {
     { href: "/emi-calculator", label: "EMI calculator" },
   ],
 } as const;
+
+/**
+ * The two CRM platforms run by Relic Wealth. Both open their own sign-in page.
+ * Both live sites describe themselves as "Relic OS — Loan Management Platform".
+ * TODO: confirm how Relic Pro differs from Relic One, then sharpen its copy.
+ */
+export const platforms = [
+  {
+    name: "Relic One",
+    href: "https://one.relicwealth.in",
+    host: "one.relicwealth.in",
+    tagline: "Loan management CRM",
+    summary: "Leads, client profiles, documents, lender matching and disbursal tracking in one workspace.",
+  },
+  {
+    name: "Relic Pro",
+    href: "https://pro.relicwealth.in",
+    host: "pro.relicwealth.in",
+    tagline: "Loan management CRM",
+    summary: "A second Relic Wealth workspace for our team and channel partners to manage their pipeline.",
+  },
+] as const;
+
+/** The application stages a loan moves through, as tracked in Relic One. */
+export const loanStages = [
+  { name: "Application", desc: "Your goal, amount and profile captured." },
+  { name: "Documents", desc: "KYC, income proof and bank statements collected." },
+  { name: "Review", desc: "Eligibility and credit profile checked." },
+  { name: "Lender match", desc: "Your file is matched to a suitable bank or NBFC." },
+  { name: "Sanctioned", desc: "The lender issues a sanction letter and terms." },
+  { name: "Disbursed", desc: "Funds are released by the lender." },
+] as const;
 
 // SAMPLE CONTENT: replace with approved, verifiable testimonials before launch.
 export const testimonials = [

@@ -33,7 +33,7 @@ export default function ServiceCard({
     <FadeIn delay={delay} direction={direction} className="h-full">
       <article
         id={detailed ? service.slug : undefined}
-        className={`service-card group flex h-full flex-col rounded-[calc(var(--radius-default)*3)] border border-white/[0.08] p-7 md:p-8 ${detailed ? "scroll-mt-28" : ""}`}
+        className={`service-card group flex h-full flex-col rounded-[calc(var(--radius-default)*3)] border border-white/[0.08] p-5 sm:p-7 md:p-8 ${detailed ? "scroll-mt-28" : ""}`}
       >
         {Icon && (
           <span className="animate-bob-hover mb-6 inline-flex h-12 w-12 items-center justify-center rounded-[calc(var(--radius-default)*2)] bg-[var(--color-primary)]/15 text-[var(--color-primary)] ring-1 ring-inset ring-[var(--color-primary)]/35">

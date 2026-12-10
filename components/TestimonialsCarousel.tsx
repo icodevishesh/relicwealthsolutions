@@ -11,7 +11,10 @@ const AUTOPLAY_MS = 6000;
 export default function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [dragX, setDragX] = useState(0);
+  const [dragging, setDragging] = useState(false);
   const regionRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number; lockedAxis: "x" | "y" | null } | null>(null);
   const total = items.length;
 
   const go = useCallback((next: number) => setIndex(((next % total) + total) % total), [total]);
@@ -19,11 +22,43 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
   const next = useCallback(() => go(index + 1), [go, index]);
 
   useEffect(() => {
-    if (paused || total <= 1) return;
+    if (paused || dragging || total <= 1) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => setIndex((i) => (i + 1) % total), AUTOPLAY_MS);
     return () => window.clearInterval(id);
-  }, [paused, total]);
+  }, [paused, dragging, total]);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, lockedAxis: null };
+    setPaused(true);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    if (!start || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - start.x;
+    const dy = e.touches[0].clientY - start.y;
+
+    if (!start.lockedAxis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      start.lockedAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    }
+    if (start.lockedAxis === "x") {
+      setDragging(true);
+      setDragX(dx);
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (dragging) {
+      if (dragX < -45) next();
+      else if (dragX > 45) prev();
+    }
+    touchStartRef.current = null;
+    setDragging(false);
+    setDragX(0);
+    setPaused(false);
+  };
 
   return (
     <div
@@ -31,6 +66,7 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
       role="region"
       aria-roledescription="carousel"
       aria-label="Client testimonials"
+      className="w-full min-w-0 overflow-x-clip"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -41,16 +77,24 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
       <div className="relative pt-8">
         <div
           aria-hidden="true"
-          className="animate-bob-hover absolute left-1/2 top-0 z-10 flex h-16 w-16 -translate-x-1/2 items-center justify-center rounded-full border-4 border-[var(--color-bg)] bg-[var(--color-surface-elevated)] shadow-[0_10px_28px_rgba(21,21,24,0.6)]"
+          className="animate-bob-hover absolute left-1/2 top-0 z-10 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-full border-4 border-[var(--color-bg)] bg-[var(--color-surface-elevated)] shadow-[0_10px_28px_rgba(21,21,24,0.6)] sm:h-16 sm:w-16"
         >
-          <Quote className="h-7 w-7 text-[var(--color-accent)]" strokeWidth={1.75} />
+          <Quote className="h-6 w-6 text-[var(--color-accent)] sm:h-7 sm:w-7" strokeWidth={1.75} />
         </div>
 
-        <div className="slanted-panel relative overflow-hidden rounded-[calc(var(--radius-default)*5)] bg-gradient-to-br from-[#887cff] via-[var(--color-primary)] to-[#5c4ef5] px-6 pb-14 pt-16 md:px-16 md:pb-16 md:pt-20">
+        <div
+          className="slanted-panel relative touch-pan-y overflow-hidden rounded-[calc(var(--radius-default)*5)] bg-gradient-to-br from-[#887cff] via-[var(--color-primary)] to-[#5c4ef5] px-5 pb-12 pt-14 sm:px-6 sm:pb-14 sm:pt-16 md:px-16 md:pb-16 md:pt-20"
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchEnd}
+        >
           <div className="overflow-hidden">
             <ul
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${index * 100}%)` }}
+              className={`flex will-change-transform ${
+                dragging ? "transition-none" : "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              }`}
+              style={{ transform: `translate3d(calc(-${index * 100}% + ${dragX}px), 0, 0)` }}
             >
               {items.map((t, i) => (
                 <li
@@ -61,13 +105,13 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
                   aria-label={`${i + 1} of ${total}`}
                 >
                   <figure className="mx-auto max-w-3xl text-center">
-                    <blockquote className="text-lg leading-8 text-white md:text-xl md:leading-9">
+                    <blockquote className="text-base leading-7 text-white sm:text-lg sm:leading-8 md:text-xl md:leading-9">
                       “{t.quote}”
                     </blockquote>
-                    <figcaption className="mt-8 flex items-center justify-center gap-3">
+                    <figcaption className="mt-6 flex items-center justify-center gap-3 sm:mt-8">
                       <span
                         aria-hidden="true"
-                        className={`${display} flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-bg)]/25 text-lg font-semibold text-white ring-2 ring-white/30`}
+                        className={`${display} flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)]/25 text-base font-semibold text-white ring-2 ring-white/30 sm:h-12 sm:w-12 sm:text-lg`}
                       >
                         {t.name.replace(/[^A-Za-z]/g, "").charAt(0) || "•"}
                       </span>
@@ -84,7 +128,7 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
         </div>
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="mt-6 flex items-center justify-between gap-4 sm:mt-8">
         <div className="flex items-center gap-2" role="tablist" aria-label="Choose testimonial">
           {items.map((t, i) => (
             <button
@@ -106,7 +150,7 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
             type="button"
             onClick={prev}
             aria-label="Previous testimonial"
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-primary)] text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:bg-[var(--color-primary)] hover:text-white ${focus}`}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-primary)] text-[var(--color-link)] transition-all duration-[250ms] active:scale-95 [@media(hover:hover)]:hover:bg-[var(--color-primary)] [@media(hover:hover)]:hover:text-white ${focus}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -116,7 +160,7 @@ export default function TestimonialsCarousel({ items }: { items: Testimonial[] }
             type="button"
             onClick={next}
             aria-label="Next testimonial"
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-primary)] text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:bg-[var(--color-primary)] hover:text-white ${focus}`}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-primary)] text-[var(--color-link)] transition-all duration-[250ms] active:scale-95 [@media(hover:hover)]:hover:bg-[var(--color-primary)] [@media(hover:hover)]:hover:text-white ${focus}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

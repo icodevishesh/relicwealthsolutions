@@ -25,7 +25,7 @@ function Field({ id, title, value, min, max, step, unit, onChange, display }: Fi
         <label htmlFor={`${id}-num`} className="text-base font-medium text-white">{title}</label>
         <span className="text-base font-semibold text-[var(--color-accent)]" aria-hidden="true">{display}</span>
       </div>
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
         <input
           id={`${id}-range`}
           type="range"
@@ -37,7 +37,7 @@ function Field({ id, title, value, min, max, step, unit, onChange, display }: Fi
           onChange={(e) => onChange(Number(e.target.value))}
           className={`h-2 w-full cursor-pointer accent-[var(--color-primary)] ${focus}`}
         />
-        <div className="relative w-36 shrink-0">
+        <div className="relative w-full shrink-0 sm:w-36">
           <input
             id={`${id}-num`}
             type="number"
@@ -112,7 +112,7 @@ export default function EmiCalculator() {
             <p className="mt-1 text-4xl font-semibold text-[var(--color-primary)] md:text-5xl">{inr.format(result.emi)}</p>
           </div>
 
-          <div className="mt-8 flex items-center gap-6">
+          <div className="mt-6 flex flex-col items-center gap-5 sm:mt-8 sm:flex-row sm:gap-6">
             <div
               role="img"
               aria-label={`Principal is ${result.principalPct.toFixed(0)} percent of total payment; interest is ${(100 - result.principalPct).toFixed(0)} percent`}

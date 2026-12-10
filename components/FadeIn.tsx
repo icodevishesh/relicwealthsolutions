@@ -12,10 +12,13 @@ interface FadeInProps {
   slow?: boolean;
 }
 
+// Offsets and durations follow the reference's Elementor entrance animations
+// (fadeInUp / fadeInLeft / fadeInRight / fadeIn), softened so large blocks
+// do not travel a full element height.
 const hiddenTransform: Record<Direction, string> = {
-  up: "translate-y-7 opacity-0",
-  left: "-translate-x-8 opacity-0",
-  right: "translate-x-8 opacity-0",
+  up: "translate-y-8 sm:translate-y-14 opacity-0",
+  left: "-translate-x-8 sm:-translate-x-16 opacity-0",
+  right: "translate-x-8 sm:translate-x-16 opacity-0",
   fade: "opacity-0",
 };
 
@@ -29,6 +32,7 @@ export default function FadeIn({
 }: FadeInProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  const [effectiveDelay, setEffectiveDelay] = useState(delay);
 
   useEffect(() => {
     const el = ref.current;
@@ -39,6 +43,11 @@ export default function FadeIn({
       return;
     }
 
+    // Keep stagger crisp on phones so fast scrolling never waits on long delays
+    if (delay > 180 && window.innerWidth < 640) {
+      setEffectiveDelay(Math.min(delay, 180));
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -46,20 +55,20 @@ export default function FadeIn({
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -16px 0px" },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [delay]);
 
   return (
     <div
       ref={ref}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={`transition-all ease-out motion-reduce:transform-none motion-reduce:transition-none ${
-        slow ? "duration-[1200ms]" : "duration-[700ms]"
-      } ${visible ? "translate-x-0 translate-y-0 opacity-100" : hiddenTransform[direction]} ${className}`}
+      style={effectiveDelay ? { transitionDelay: `${effectiveDelay}ms` } : undefined}
+      className={`transition-[transform,opacity] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none ${
+        slow ? "duration-[1600ms]" : "duration-[1000ms]"
+      } ${visible ? "translate-x-0 translate-y-0 opacity-100" : `${hiddenTransform[direction]} will-change-[transform,opacity]`} ${className}`}
     >
       {children}
     </div>

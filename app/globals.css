@@ -19,9 +19,9 @@
   --font-heading: var(--font-montserrat), "Montserrat", sans-serif;
   --font-body: var(--font-work-sans), "Work Sans", sans-serif;
 
-  --font-size-h1: 60px;
-  --font-size-h2: 46px;
-  --font-size-body: 18px;
+  --font-size-h1: clamp(2rem, 1.35rem + 2.6vw, 3.75rem);
+  --font-size-h2: clamp(1.625rem, 1.15rem + 2vw, 2.875rem);
+  --font-size-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
 
   /* Layout */
   --spacing-unit: 4px;
@@ -29,13 +29,41 @@
 
   /* Suggested reusable values */
   --container-width: 1200px;
-  --section-spacing: 100px;
-  --transition-default: 300ms ease;
+  --section-spacing: clamp(3rem, 2rem + 4.5vw, 6.25rem);
+  --header-h: 64px;
+  --transition-default: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 88px;
+  }
+}
+
+@media (max-height: 680px) {
+  :root {
+    --section-spacing: clamp(2.5rem, 1.75rem + 3vw, 4.25rem);
+  }
+}
+
+@media (max-height: 540px) {
+  :root {
+    --header-h: 56px;
+    --section-spacing: 2.5rem;
+  }
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--color-bg);
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: var(--header-h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -44,6 +72,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--font-size-body);
   line-height: 1.6;
+  overflow-x: clip;
 }
 
 /* ------------------------------------------------------------------ */
@@ -81,14 +110,34 @@ body {
   mask-image: radial-gradient(ellipse 70% 80% at 100% 50%, #000 0%, transparent 70%);
 }
 
-/* Subtle grid pattern used in the homepage hero background. */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(118, 105, 254, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(118, 105, 254, 0.08) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
+/* Homepage hero: base colour with a faint lavender glow from the top right. */
+.home-hero {
+  background-color: var(--color-bg);
+  background-image: linear-gradient(190deg, rgba(129, 118, 255, 0.17) 0%, transparent 42%);
+}
+
+/* Endless category strip (stands in for a client-logo slider). */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 
 /* ------------------------------------------------------------------ */
@@ -97,44 +146,32 @@ body {
 
 @keyframes bob {
   0% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -6px, 0);
   }
   50% {
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0);
   }
   100% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
 @keyframes bob-hang {
   100% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -6px, 0);
   }
-}
-
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-float-slow {
-  animation: float-slow 5.5s ease-in-out infinite;
 }
 
 .animate-bob-hover {
   transition: transform var(--transition-default);
 }
 
-.animate-bob-hover:hover {
-  animation:
-    bob-hang 0.3s ease-out forwards,
-    bob 1.5s ease-in-out 0.3s infinite alternate;
+@media (hover: hover) and (pointer: fine) {
+  .animate-bob-hover:hover {
+    animation:
+      bob-hang 0.3s ease-out forwards,
+      bob 1.5s ease-in-out 0.3s infinite alternate;
+  }
 }
 
 /* Primary gradient pill button matching iZPAY's sweeping hover-gradient */
@@ -158,13 +195,19 @@ body {
   z-index: -1;
 }
 
-.btn-gradient:hover::before {
-  opacity: 1;
+.btn-gradient:active {
+  transform: scale(0.97);
 }
 
-.btn-gradient:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px -10px rgba(118, 105, 254, 0.65);
+@media (hover: hover) and (pointer: fine) {
+  .btn-gradient:hover::before {
+    opacity: 1;
+  }
+
+  .btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -10px rgba(118, 105, 254, 0.65);
+  }
 }
 
 /* Service card sweeping gradient hover (.hover-from-left.hover-gradient) */
@@ -186,20 +229,26 @@ body {
   position: absolute;
   inset: 0;
   background: linear-gradient(115deg, rgba(118, 105, 254, 0.22) 0%, rgba(88, 73, 255, 0.08) 55%, transparent 100%);
-  transform: translateX(-100%);
-  transition: transform 420ms ease;
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
   z-index: -1;
 }
 
-.service-card:hover::before {
-  transform: translateX(0%);
+.service-card:active {
+  transform: scale(0.99);
 }
 
-.service-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(118, 105, 254, 0.55);
-  box-shadow: 0 22px 45px -24px rgba(118, 105, 254, 0.6);
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover::before {
+    transform: translate3d(0%, 0, 0);
+  }
+
+  .service-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(118, 105, 254, 0.55);
+    box-shadow: 0 22px 45px -24px rgba(118, 105, 254, 0.6);
+  }
 }
 
 /* Slanted perspective container used on the testimonial block & feature visuals */
@@ -212,7 +261,15 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-slow,
+  .marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100% !important;
+  }
+  .marquee-track [data-duplicate] {
+    display: none;
+  }
   .animate-bob-hover:hover {
     animation: none !important;
     transform: none !important;

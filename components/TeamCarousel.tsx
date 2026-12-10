@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
 import { cardHover, display, focus, textMuted } from "@/lib/ui";
@@ -35,20 +35,61 @@ function TeamCard({ member, sizes }: { member: TeamMember; sizes: string }) {
 
 export default function TeamCarousel({ members }: { members: TeamMember[] }) {
   const [index, setIndex] = useState(0);
+  const [dragX, setDragX] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const touchStartRef = useRef<{ x: number; y: number; lockedAxis: "x" | "y" | null } | null>(null);
   const total = members.length;
 
   const go = useCallback((next: number) => setIndex(((next % total) + total) % total), [total]);
   const prev = useCallback(() => go(index - 1), [go, index]);
   const next = useCallback(() => go(index + 1), [go, index]);
 
+  const onTouchStart = (e: React.TouchEvent) => {
+    if (e.touches.length !== 1) return;
+    touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, lockedAxis: null };
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    if (!start || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - start.x;
+    const dy = e.touches[0].clientY - start.y;
+
+    if (!start.lockedAxis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      start.lockedAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    }
+    if (start.lockedAxis === "x") {
+      setDragging(true);
+      setDragX(dx);
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (dragging) {
+      if (dragX < -45) next();
+      else if (dragX > 45) prev();
+    }
+    touchStartRef.current = null;
+    setDragging(false);
+    setDragX(0);
+  };
+
   return (
     <>
       {/* Phone view carousel */}
       <div role="region" aria-roledescription="carousel" aria-label="Our team" className="mt-10 sm:hidden">
-        <div className="overflow-hidden">
+        <div
+          className="touch-pan-y overflow-hidden"
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchEnd}
+        >
           <ul
-            className="flex transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(-${index * 100}%)` }}
+            className={`flex will-change-transform ${
+              dragging ? "transition-none" : "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            }`}
+            style={{ transform: `translate3d(calc(-${index * 100}% + ${dragX}px), 0, 0)` }}
           >
             {members.map((m, i) => (
               <li
@@ -86,7 +127,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
               type="button"
               onClick={prev}
               aria-label="Previous team member"
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-default)] border border-[var(--color-primary)] text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:bg-[var(--color-primary)] hover:text-white ${focus}`}
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-default)] border border-[var(--color-primary)] text-[var(--color-link)] transition-all duration-[250ms] active:scale-95 [@media(hover:hover)]:hover:bg-[var(--color-primary)] [@media(hover:hover)]:hover:text-white ${focus}`}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M15 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -96,7 +137,7 @@ export default function TeamCarousel({ members }: { members: TeamMember[] }) {
               type="button"
               onClick={next}
               aria-label="Next team member"
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-default)] border border-[var(--color-primary)] text-[var(--color-link)] transition-colors duration-[300ms] ease-in-out hover:bg-[var(--color-primary)] hover:text-white ${focus}`}
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-default)] border border-[var(--color-primary)] text-[var(--color-link)] transition-all duration-[250ms] active:scale-95 [@media(hover:hover)]:hover:bg-[var(--color-primary)] [@media(hover:hover)]:hover:text-white ${focus}`}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

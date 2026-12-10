@@ -1,6 +1,6 @@
 import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
-import { btnPrimary, container, eyebrow as eyebrowClass, h1, sectionPad, textMuted } from "@/lib/ui";
+import { btnPrimary, container, eyebrow as eyebrowClass, h1, textMuted } from "@/lib/ui";
 
 export default function PageHeader({
   eyebrow,
@@ -16,7 +16,7 @@ export default function PageHeader({
   return (
     <section className="hero-banner relative overflow-hidden border-b border-white/5">
       <div aria-hidden="true" className="halftone pointer-events-none absolute inset-0" />
-      <div className={`${container} relative ${sectionPad} text-center`}>
+      <div className={`${container} relative py-10 sm:py-14 md:py-[var(--section-spacing)] text-center`}>
         <FadeIn>
           {eyebrow && <p className={eyebrowClass}>{eyebrow}</p>}
           <h1 className={`${h1} mx-auto mt-4 max-w-4xl`}>
