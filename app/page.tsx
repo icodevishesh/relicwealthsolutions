@@ -9,9 +9,10 @@ import ServiceCard from "@/components/ServiceCard";
 import TestimonialsCarousel from "@/components/TestimonialsCarousel";
 import Newsletter from "@/components/Newsletter";
 import PlatformAnalytics from "@/components/home/PlatformAnalytics";
+import HeroTitle from "@/components/home/HeroTitle";
 import { HeroVisual, PartnerVisual, PlatformVisual, TrackerPhone } from "@/components/home/HomeVisuals";
 import { platforms, services, testimonials } from "@/lib/site";
-import { btnPrimary, btnSecondary, container, display, eyebrow, focus, h2, sectionPad, textMuted } from "@/lib/ui";
+import { btnPrimary, btnSecondary, container, display, eyebrow, focus, h2, sectionY, textMuted } from "@/lib/ui";
 
 const serviceIcons: Record<string, LucideIcon> = {
   "personal-loans": Wallet,
@@ -57,11 +58,9 @@ export default function HomePage() {
     <>
       {/* 1 · HERO — sits under the transparent header, like the reference */}
       <section className="home-hero relative -mt-[var(--header-h)] overflow-hidden pt-[var(--header-h)]">
-        <div className={`${container} grid items-center gap-12 py-14 sm:py-20 lg:min-h-[min(900px,100svh)] lg:grid-cols-2 lg:gap-8 lg:py-24`}>
+        <div className={`${container} grid items-center gap-12 pb-12 pt-6 sm:pb-16 sm:pt-8 lg:min-h-[min(600px,calc(100svh-var(--header-h)))] lg:grid-cols-2 lg:gap-8 lg:pb-16 lg:pt-6`}>
           <div>
-            <h1 className={`${display} text-[clamp(2.375rem,1.4rem+3.6vw,3.75rem)] font-semibold uppercase leading-[1.05] text-white`}>
-              Loans made simple for every goal
-            </h1>
+            <HeroTitle />
             <p className={`mt-6 max-w-xl text-lg ${textMuted}`}>
               Home, property, car, personal and business loans from leading banks and NBFCs. We compare your options, prepare your
               documents and stay with you from application to disbursal.
@@ -76,7 +75,7 @@ export default function HomePage() {
       </section>
 
       {/* 2 · CATEGORY STRIP — stands in for the reference's logo slider */}
-      <section aria-label="Loan categories" className="relative z-[1] bg-[var(--color-bg)] pb-10 pt-4">
+      <section aria-label="Loan categories" className="relative z-[1] bg-[var(--color-bg)] pb-4 pt-2">
         <div className={`${container} marquee overflow-hidden`}>
           <ul className="marquee-track flex w-max items-center gap-4">
             {[...categoryStrip, ...categoryStrip].map(({ label, Icon }, i) => (
@@ -95,7 +94,7 @@ export default function HomePage() {
       </section>
 
       {/* 3 · TRACK EVERY STEP — phone left, copy + three features right */}
-      <section className="py-16 sm:py-20">
+      <section className={sectionY}>
         <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
           <TrackerPhone />
           <div>
@@ -121,7 +120,7 @@ export default function HomePage() {
       </section>
 
       {/* 4 · CHANNEL PARTNERS — copy left, layered collage right */}
-      <section id="partners" className="scroll-mt-24 pb-16 pt-8 sm:pb-24">
+      <section id="partners" className={`scroll-mt-24 ${sectionY}`}>
         <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
           <div>
             <p className={eyebrow}>Channel partners</p>
@@ -139,7 +138,7 @@ export default function HomePage() {
       </section>
 
       {/* 5 · OUR LOANS — 3×2 grid with halftone on the right */}
-      <section className="relative overflow-hidden pb-24 pt-16 sm:pb-32 md:pb-44 md:pt-[var(--section-spacing)]">
+      <section className={`relative overflow-hidden ${sectionY}`}>
         <div aria-hidden="true" className="dot-field pointer-events-none absolute inset-y-0 right-0 w-1/3" />
         <div className={`${container} relative`}>
           <SectionHeading
@@ -168,7 +167,7 @@ export default function HomePage() {
       </section>
 
       {/* 6 · TESTIMONIALS */}
-      <section className={`overflow-x-clip pt-0 ${sectionPad}`}>
+      <section className={`overflow-x-clip ${sectionY}`}>
         <div className={container}>
           <SectionHeading align="center" eyebrow="Testimonials" title="What our clients say" className="mb-12" />
           <TestimonialsCarousel items={[...testimonials]} />
@@ -176,7 +175,7 @@ export default function HomePage() {
       </section>
 
       {/* 7 · PLATFORMS — copy + platform tiles left, product collage right */}
-      <section id="platforms" className="scroll-mt-24 overflow-hidden py-16 sm:py-24 md:pt-36">
+      <section id="platforms" className={`scroll-mt-24 overflow-hidden ${sectionY}`}>
         <div className={`${container} grid items-center gap-14 lg:grid-cols-2`}>
           <div>
             <p className={eyebrow}>Our platforms</p>

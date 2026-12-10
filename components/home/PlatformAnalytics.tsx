@@ -21,7 +21,7 @@ import {
 } from "chart.js";
 import FadeIn from "@/components/FadeIn";
 import SectionHeading from "@/components/SectionHeading";
-import { card, container, display, sectionPad, textMuted } from "@/lib/ui";
+import { card, container, display, textMuted } from "@/lib/ui";
 
 Chart.register(
   ArcElement,
@@ -228,7 +228,7 @@ export default function PlatformAnalytics() {
   }, []);
 
   return (
-    <section id="analytics" className={`scroll-mt-24 border-t border-white/5 bg-[var(--color-bg)] ${sectionPad}`}>
+    <section id="analytics" className={`scroll-mt-24 border-t border-white/5 bg-[var(--color-bg)] pb-16 pt-12 lg:pb-24 lg:pt-16`}>
       <div className={container}>
         <SectionHeading
           align="center"

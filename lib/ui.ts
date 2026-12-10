@@ -7,6 +7,8 @@ export const display = "font-[family-name:var(--font-heading)]";
 
 export const container = "mx-auto w-full max-w-[var(--container-width)] px-4 sm:px-6 md:px-8";
 export const sectionPad = "py-12 sm:py-16 md:py-[var(--section-spacing)]";
+/** Homepage section rhythm: even spacing so neighbouring sections sit about 96–128px apart. */
+export const sectionY = "py-12 lg:py-16";
 
 /** Accent + neutral text helpers for the dark theme. */
 export const accent = "#7669FE";
